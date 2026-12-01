@@ -20,21 +20,16 @@ namespace Slg.Networking
         private int socketId;
         private byte[] worldReceiveBuffer;
 
-        private GatewayConnection(int socketId, ConnectReply session)
+        private GatewayConnection(int socketId, Uri gateway, uint tcpPort, ConnectReply session)
         {
             this.socketId = socketId;
+            this.gateway = gateway;
+            this.tcpPort = tcpPort;
             Session = session;
         }
 
-        /// <summary>通过 HTTP 获取票据，再通过同源 WebSocket 完成认证。调用方负责释放返回的连接。</summary>
-        public static async Task<GatewayConnection> LoginAsync(string gatewayUrl, string account, string password)
+        private static async Task<GatewayConnection> ConnectAsync(Uri gateway, uint tcpPort, string account, ConnectRequest request)
         {
-            var gateway = ParseGateway(gatewayUrl);
-            var login = await RequestTicketAsync(gateway, account, password);
-            if (string.IsNullOrEmpty(login.Ticket))
-            {
-                throw new GatewayException("网关返回的登录响应无效。");
-            }
             // 保持网关的主机和端口，按页面协议选择 WS 或 WSS。
             var endpoint = new UriBuilder(new Uri(gateway, "/v1/session"))
             {
@@ -54,7 +49,7 @@ namespace Slg.Networking
                 {
                     throw new GatewayException("无法连接网关，请检查地址和网络。");
                 }
-                var payload = new ConnectRequest { Ticket = login.Ticket, ProtocolVersion = ProtocolVersion }.ToByteArray();
+                var payload = request.ToByteArray();
                 var frame = new byte[HeaderSize + payload.Length];
                 if (payload.Length > MaxPayload)
                 {
@@ -88,8 +83,8 @@ namespace Slg.Networking
                     throw new GatewayException("网关返回的认证响应无效。");
                 }
                 var reply = ConnectReply.Parser.ParseFrom(buffer, HeaderSize, size - HeaderSize);
-                ValidateSession(reply, account);
-                return new GatewayConnection(id, reply);
+                ValidateSession(reply, account, request);
+                return new GatewayConnection(id, gateway, tcpPort, reply);
             }
             catch
             {
@@ -125,7 +120,7 @@ namespace Slg.Networking
                 }
                 if (Time.realtimeSinceStartupAsDouble >= deadline)
                 {
-                    throw new GatewayException("世界请求超时，请重新登录。");
+                    throw new GatewayException("世界请求超时。");
                 }
                 await Task.Yield();
             }

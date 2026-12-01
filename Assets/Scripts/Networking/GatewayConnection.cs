@@ -17,6 +17,8 @@ namespace Slg.Networking
         internal GatewayException(string message, Exception inner = null) : base(message, inner) { }
     }
 
+    internal sealed class ResumeExpiredException : Exception { }
+
     /// <summary>持有通过网关认证的长连接，原生端使用 TCP，网页端使用 WebSocket。</summary>
     public sealed partial class GatewayConnection : IDisposable
     {
@@ -30,9 +32,27 @@ namespace Slg.Networking
         private const uint ConnectSequence = 1;
         private uint nextSequence = ConnectSequence;
         private bool worldRequestPending;
+        private readonly Uri gateway;
+        private readonly uint tcpPort;
 
         /// <summary>网关确认的账号及当前连接的会话编号。</summary>
         public ConnectReply Session { get; }
+
+        /// <summary>通过 HTTP 取得一次性登录票据，再认证长连接。调用方负责释放返回的连接。</summary>
+        public static async Task<GatewayConnection> LoginAsync(string gatewayUrl, string account, string password)
+        {
+            var gateway = ParseGateway(gatewayUrl);
+            var login = await RequestTicketAsync(gateway, account, password);
+            if (string.IsNullOrEmpty(login.Ticket)) throw new GatewayException("网关返回的登录响应无效。");
+            var request = new ConnectRequest { Ticket = login.Ticket, ProtocolVersion = ProtocolVersion, RequestResume = true };
+            return await ConnectAsync(gateway, login.TcpPort, account, request);
+        }
+
+        // 重连凭据只随当前会话保存在内存中，重建连接时无需再次提交密码。
+        internal bool CanResume => Session.ResumeToken.Length != 0;
+
+        internal Task<GatewayConnection> ResumeAsync() => ConnectAsync(gateway, tcpPort, Session.Account,
+            new ConnectRequest { ResumeToken = Session.ResumeToken, ProtocolVersion = ProtocolVersion });
 
         /// <summary>在当前认证连接上读取状态或提交行军。每条连接同一时间只处理一个玩法请求。</summary>
         public async Task<WorldReply> UpdateWorldAsync(WorldRequest request)
@@ -80,19 +100,17 @@ namespace Slg.Networking
 
 #if !UNITY_WEBGL || UNITY_EDITOR
         private readonly TcpClient tcp;
-        private GatewayConnection(TcpClient tcp, ConnectReply session)
+        private GatewayConnection(TcpClient tcp, Uri gateway, uint tcpPort, ConnectReply session)
         {
             this.tcp = tcp;
+            this.gateway = gateway;
+            this.tcpPort = tcpPort;
             Session = session;
         }
 
-        /// <summary>通过 HTTP 获取登录票据，再用票据完成 TCP 握手。调用方负责释放返回的连接。</summary>
-        public static async Task<GatewayConnection> LoginAsync(string gatewayUrl, string account, string password)
+        private static async Task<GatewayConnection> ConnectAsync(Uri gateway, uint tcpPort, string account, ConnectRequest request)
         {
-            var gateway = ParseGateway(gatewayUrl);
-
-            var login = await RequestTicketAsync(gateway, account, password);
-            if (string.IsNullOrEmpty(login.Ticket) || login.TcpPort == 0 || login.TcpPort > 65535)
+            if (tcpPort == 0 || tcpPort > 65535)
             {
                 throw new GatewayException("网关返回的登录响应无效。");
             }
@@ -103,14 +121,13 @@ namespace Slg.Networking
             using var closeOnTimeout = timeout.Token.Register(tcp.Dispose);
             try
             {
-                await tcp.ConnectAsync(gateway.DnsSafeHost, (int)login.TcpPort);
+                await tcp.ConnectAsync(gateway.DnsSafeHost, (int)tcpPort);
                 var stream = tcp.GetStream();
-                var request = new ConnectRequest { Ticket = login.Ticket, ProtocolVersion = ProtocolVersion };
                 await SendConnectAsync(stream, request, timeout.Token);
                 var reply = await ReadConnectAsync(stream, timeout.Token);
                 timeout.Token.ThrowIfCancellationRequested();
-                ValidateSession(reply, account);
-                return new GatewayConnection(tcp, reply);
+                ValidateSession(reply, account, request);
+                return new GatewayConnection(tcp, gateway, tcpPort, reply);
             }
             catch (Exception error)
             {
@@ -154,12 +171,14 @@ namespace Slg.Networking
             return gateway;
         }
 
-        private static void ValidateSession(ConnectReply reply, string account)
+        private static void ValidateSession(ConnectReply reply, string account, ConnectRequest request)
         {
+            if (reply.ResumeExpired && request.ResumeToken.Length != 0) throw new ResumeExpiredException();
             if (reply.SessionId == 0 || reply.Account != account)
             {
                 throw new GatewayException("网关返回的会话信息无效。");
             }
+            if (request.ResumeToken.Length != 0) reply.ResumeToken = request.ResumeToken;
         }
 
         private static async Task<LoginReply> RequestTicketAsync(Uri gateway, string account, string password)
@@ -253,12 +272,14 @@ namespace Slg.Networking
         private async Task<WorldReply> ExchangeWorldAsync(byte[] frame, uint sequence)
         {
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            using var closeOnTimeout = timeout.Token.Register(tcp.Dispose);
             var stream = tcp.GetStream();
             await stream.WriteAsync(frame, 0, frame.Length, timeout.Token);
             var header = new byte[HeaderSize];
             await ReadExactlyAsync(stream, header, timeout.Token);
             var payload = new byte[ValidateWorldHeader(header, sequence)];
             await ReadExactlyAsync(stream, payload, timeout.Token);
+            timeout.Token.ThrowIfCancellationRequested();
             return WorldReply.Parser.ParseFrom(payload);
         }
 

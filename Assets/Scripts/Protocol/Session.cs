@@ -28,22 +28,24 @@ namespace Slg.Protocol {
             "blJlcXVlc3QSDwoHYWNjb3VudBgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSI0",
             "Cg9SZWdpc3RlclJlcXVlc3QSDwoHYWNjb3VudBgBIAEoCRIQCghwYXNzd29y",
             "ZBgCIAEoCSIuCgpMb2dpblJlcGx5Eg4KBnRpY2tldBgBIAEoCRIQCgh0Y3Bf",
-            "cG9ydBgCIAEoDSI6Cg5Db25uZWN0UmVxdWVzdBIOCgZ0aWNrZXQYASABKAkS",
-            "GAoQcHJvdG9jb2xfdmVyc2lvbhgCIAEoDSIzCgxDb25uZWN0UmVwbHkSDwoH",
-            "YWNjb3VudBgBIAEoCRISCgpzZXNzaW9uX2lkGAIgASgEKoQBChBTZXNzaW9u",
-            "TWVzc2FnZUlkEiIKHlNFU1NJT05fTUVTU0FHRV9JRF9VTlNQRUNJRklFRBAA",
-            "EiYKIlNFU1NJT05fTUVTU0FHRV9JRF9DT05ORUNUX1JFUVVFU1QQARIkCiBT",
-            "RVNTSU9OX01FU1NBR0VfSURfQ09OTkVDVF9SRVBMWRACQkFaMGdpdGh1Yi5j",
-            "b20vTnVtYmVyTWFuMS9zbGctc2VydmVyL3Byb3RvO3Nlc3Npb25wYqoCDFNs",
-            "Zy5Qcm90b2NvbGIGcHJvdG8z"));
+            "cG9ydBgCIAEoDSJoCg5Db25uZWN0UmVxdWVzdBIOCgZ0aWNrZXQYASABKAkS",
+            "GAoQcHJvdG9jb2xfdmVyc2lvbhgCIAEoDRIUCgxyZXN1bWVfdG9rZW4YAyAB",
+            "KAkSFgoOcmVxdWVzdF9yZXN1bWUYBCABKAgiYQoMQ29ubmVjdFJlcGx5Eg8K",
+            "B2FjY291bnQYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoBBIUCgxyZXN1bWVf",
+            "dG9rZW4YAyABKAkSFgoOcmVzdW1lX2V4cGlyZWQYBCABKAgqhAEKEFNlc3Np",
+            "b25NZXNzYWdlSWQSIgoeU0VTU0lPTl9NRVNTQUdFX0lEX1VOU1BFQ0lGSUVE",
+            "EAASJgoiU0VTU0lPTl9NRVNTQUdFX0lEX0NPTk5FQ1RfUkVRVUVTVBABEiQK",
+            "IFNFU1NJT05fTUVTU0FHRV9JRF9DT05ORUNUX1JFUExZEAJCQVowZ2l0aHVi",
+            "LmNvbS9OdW1iZXJNYW4xL3NsZy1zZXJ2ZXIvcHJvdG87c2Vzc2lvbnBiqgIM",
+            "U2xnLlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Slg.Protocol.SessionMessageId), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.LoginRequest), global::Slg.Protocol.LoginRequest.Parser, new[]{ "Account", "Password" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.RegisterRequest), global::Slg.Protocol.RegisterRequest.Parser, new[]{ "Account", "Password" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.LoginReply), global::Slg.Protocol.LoginReply.Parser, new[]{ "Ticket", "TcpPort" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.ConnectRequest), global::Slg.Protocol.ConnectRequest.Parser, new[]{ "Ticket", "ProtocolVersion" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.ConnectReply), global::Slg.Protocol.ConnectReply.Parser, new[]{ "Account", "SessionId" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.ConnectRequest), global::Slg.Protocol.ConnectRequest.Parser, new[]{ "Ticket", "ProtocolVersion", "ResumeToken", "RequestResume" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.ConnectReply), global::Slg.Protocol.ConnectReply.Parser, new[]{ "Account", "SessionId", "ResumeToken", "ResumeExpired" }, null, null, null, null)
           }));
     }
     #endregion
@@ -807,6 +809,8 @@ namespace Slg.Protocol {
     public ConnectRequest(ConnectRequest other) : this() {
       ticket_ = other.ticket_;
       protocolVersion_ = other.protocolVersion_;
+      resumeToken_ = other.resumeToken_;
+      requestResume_ = other.requestResume_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -840,6 +844,30 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "resume_token" field.</summary>
+    public const int ResumeTokenFieldNumber = 3;
+    private string resumeToken_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ResumeToken {
+      get { return resumeToken_; }
+      set {
+        resumeToken_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "request_resume" field.</summary>
+    public const int RequestResumeFieldNumber = 4;
+    private bool requestResume_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool RequestResume {
+      get { return requestResume_; }
+      set {
+        requestResume_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -857,6 +885,8 @@ namespace Slg.Protocol {
       }
       if (Ticket != other.Ticket) return false;
       if (ProtocolVersion != other.ProtocolVersion) return false;
+      if (ResumeToken != other.ResumeToken) return false;
+      if (RequestResume != other.RequestResume) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -866,6 +896,8 @@ namespace Slg.Protocol {
       int hash = 1;
       if (Ticket.Length != 0) hash ^= Ticket.GetHashCode();
       if (ProtocolVersion != 0) hash ^= ProtocolVersion.GetHashCode();
+      if (ResumeToken.Length != 0) hash ^= ResumeToken.GetHashCode();
+      if (RequestResume != false) hash ^= RequestResume.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -892,6 +924,14 @@ namespace Slg.Protocol {
         output.WriteRawTag(16);
         output.WriteUInt32(ProtocolVersion);
       }
+      if (ResumeToken.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ResumeToken);
+      }
+      if (RequestResume != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(RequestResume);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -910,6 +950,14 @@ namespace Slg.Protocol {
         output.WriteRawTag(16);
         output.WriteUInt32(ProtocolVersion);
       }
+      if (ResumeToken.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ResumeToken);
+      }
+      if (RequestResume != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(RequestResume);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -925,6 +973,12 @@ namespace Slg.Protocol {
       }
       if (ProtocolVersion != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ProtocolVersion);
+      }
+      if (ResumeToken.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ResumeToken);
+      }
+      if (RequestResume != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -943,6 +997,12 @@ namespace Slg.Protocol {
       }
       if (other.ProtocolVersion != 0) {
         ProtocolVersion = other.ProtocolVersion;
+      }
+      if (other.ResumeToken.Length != 0) {
+        ResumeToken = other.ResumeToken;
+      }
+      if (other.RequestResume != false) {
+        RequestResume = other.RequestResume;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -971,6 +1031,14 @@ namespace Slg.Protocol {
             ProtocolVersion = input.ReadUInt32();
             break;
           }
+          case 26: {
+            ResumeToken = input.ReadString();
+            break;
+          }
+          case 32: {
+            RequestResume = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -996,6 +1064,14 @@ namespace Slg.Protocol {
           }
           case 16: {
             ProtocolVersion = input.ReadUInt32();
+            break;
+          }
+          case 26: {
+            ResumeToken = input.ReadString();
+            break;
+          }
+          case 32: {
+            RequestResume = input.ReadBool();
             break;
           }
         }
@@ -1042,6 +1118,8 @@ namespace Slg.Protocol {
     public ConnectReply(ConnectReply other) : this() {
       account_ = other.account_;
       sessionId_ = other.sessionId_;
+      resumeToken_ = other.resumeToken_;
+      resumeExpired_ = other.resumeExpired_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1075,6 +1153,30 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "resume_token" field.</summary>
+    public const int ResumeTokenFieldNumber = 3;
+    private string resumeToken_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ResumeToken {
+      get { return resumeToken_; }
+      set {
+        resumeToken_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "resume_expired" field.</summary>
+    public const int ResumeExpiredFieldNumber = 4;
+    private bool resumeExpired_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool ResumeExpired {
+      get { return resumeExpired_; }
+      set {
+        resumeExpired_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1092,6 +1194,8 @@ namespace Slg.Protocol {
       }
       if (Account != other.Account) return false;
       if (SessionId != other.SessionId) return false;
+      if (ResumeToken != other.ResumeToken) return false;
+      if (ResumeExpired != other.ResumeExpired) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1101,6 +1205,8 @@ namespace Slg.Protocol {
       int hash = 1;
       if (Account.Length != 0) hash ^= Account.GetHashCode();
       if (SessionId != 0UL) hash ^= SessionId.GetHashCode();
+      if (ResumeToken.Length != 0) hash ^= ResumeToken.GetHashCode();
+      if (ResumeExpired != false) hash ^= ResumeExpired.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1127,6 +1233,14 @@ namespace Slg.Protocol {
         output.WriteRawTag(16);
         output.WriteUInt64(SessionId);
       }
+      if (ResumeToken.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ResumeToken);
+      }
+      if (ResumeExpired != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(ResumeExpired);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1145,6 +1259,14 @@ namespace Slg.Protocol {
         output.WriteRawTag(16);
         output.WriteUInt64(SessionId);
       }
+      if (ResumeToken.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ResumeToken);
+      }
+      if (ResumeExpired != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(ResumeExpired);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1160,6 +1282,12 @@ namespace Slg.Protocol {
       }
       if (SessionId != 0UL) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(SessionId);
+      }
+      if (ResumeToken.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ResumeToken);
+      }
+      if (ResumeExpired != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1178,6 +1306,12 @@ namespace Slg.Protocol {
       }
       if (other.SessionId != 0UL) {
         SessionId = other.SessionId;
+      }
+      if (other.ResumeToken.Length != 0) {
+        ResumeToken = other.ResumeToken;
+      }
+      if (other.ResumeExpired != false) {
+        ResumeExpired = other.ResumeExpired;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1206,6 +1340,14 @@ namespace Slg.Protocol {
             SessionId = input.ReadUInt64();
             break;
           }
+          case 26: {
+            ResumeToken = input.ReadString();
+            break;
+          }
+          case 32: {
+            ResumeExpired = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -1231,6 +1373,14 @@ namespace Slg.Protocol {
           }
           case 16: {
             SessionId = input.ReadUInt64();
+            break;
+          }
+          case 26: {
+            ResumeToken = input.ReadString();
+            break;
+          }
+          case 32: {
+            ResumeExpired = input.ReadBool();
             break;
           }
         }

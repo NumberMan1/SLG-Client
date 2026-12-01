@@ -177,15 +177,16 @@ namespace Slg
         {
             bool selected = tile.Id == selectedTile;
             bool battle = battles.ContainsKey(tile.Id);
+            bool objective = tile.Id == world.Match?.ObjectiveTileId;
             bool hasNotice = notices.TryGetValue(tile.Id, out var notice) && now - notice.Start < NoticeSeconds;
             bool showLabels = ShowSiteLabel(tile, radius, battle);
             Color team = TeamColor(tile.Owner);
-            Color edge = selected || battle || sources.ContainsKey(tile.Id) ? Gold : tile.Owner != 0 ? team : Muted;
+            Color edge = selected || battle || objective || sources.ContainsKey(tile.Id) ? Gold : tile.Owner != 0 ? team : Muted;
             if ((selected && now < locateUntil) || hasNotice)
                 edge = Color.Lerp(Gold, Paper, 0.5f + 0.5f * Mathf.Sin((float)now * 9));
 
             float size = SiteSize(tile, battle, showLabels);
-            if (selected)
+            if (selected || objective)
                 DrawDisc(point, size + 7, WithAlpha(Gold, 0.36f));
             DrawDisc(point + new Vector2(0, 3), size + 1.5f, WithAlpha(Inset, 0.87f));
             DrawDisc(point, size, edge);
