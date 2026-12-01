@@ -522,17 +522,18 @@ namespace Slg
 
         private void DrawMatchResult(Rect bounds, WorldMatch match)
         {
-            var card = new Rect(bounds.center.x - 242, bounds.center.y - 137, 484, 274);
+            const float cardHeight = 536;
+            var card = new Rect(bounds.center.x - 242, bounds.center.y - cardHeight / 2, 484, cardHeight);
             Fill(card, new Color32(25, 33, 31, 255));
             Fill(new Rect(card.x, card.y, card.width, 2), Gold);
             bool won = world.YourPlayer == match.Winner;
-            GUI.Label(new Rect(card.x, card.y + 26, card.width, 65), won ? "胜利" : "战败", matchTitle);
-            GUI.Label(new Rect(card.x + 30, card.y + 110, card.width - 60, 30),
+            GUI.Label(new Rect(card.x, card.y + 16, card.width, 61), won ? "胜利" : "战败", matchTitle);
+            GUI.Label(new Rect(card.x + 30, card.y + 83, card.width - 60, 27),
                 $"{(won ? "我方" : "敌方")}守住白石渡，赢得第 {match.Number} 局。", label);
             bool ready = match.ReadyPlayers.Contains(world.YourPlayer);
-            GUI.Label(new Rect(card.x + 30, card.y + 153, card.width - 60, 26),
+            GUI.Label(new Rect(card.x + 30, card.y + 118, card.width - 60, 26),
                 ready ? "已确认，等待对手再战。" : match.ReadyPlayers.Count > 0 ? "对手已确认再战。" : "双方确认后开启新一局。", body);
-            var confirm = new Rect(card.x + 30, card.y + 201, card.width - 60, 42);
+            var confirm = new Rect(card.x + 30, card.y + 156, card.width - 60, 42);
             bool wasEnabled = GUI.enabled;
             GUI.enabled = wasEnabled && !ready && pendingRematch == null && !pendingMarch.HasValue;
             bool confirmed = DrawButton(confirm, ready ? "已确认" : pendingRematch != null ? "正在确认…" : "再战一局");
@@ -543,6 +544,10 @@ namespace Slg
                 status = "正在确认再战…";
                 failed = false;
             }
+
+            Fill(new Rect(card.x + 30, card.y + 216, card.width - 60, 1), new Color32(58, 68, 61, 255));
+            var history = new Rect(card.x + 30, card.y + 232, card.width - 60, card.height - 248);
+            worldView.DrawHistory(history, battleReports, ref battleReportIndex, matchFinished: true);
         }
 
         private string DrawField(float x, float y, string caption, string value, bool secret = false)

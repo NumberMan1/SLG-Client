@@ -531,13 +531,14 @@ namespace Slg
             if (troops > 0) Fill(new Rect(bar.x, bar.y, bar.width * troops / largest, bar.height), color);
         }
 
-        private void DrawHistory(Rect area, IReadOnlyList<WorldBattleReport> reports, ref int index)
+        internal void DrawHistory(Rect area, IReadOnlyList<WorldBattleReport> reports, ref int index, bool matchFinished = false)
         {
             float x = area.x, y = area.y, width = area.width;
-            GUI.Label(new Rect(x, y, width, 34), "最近战报", heading);
+            GUI.Label(new Rect(x, y, width, 34), matchFinished ? "本局战报" : "最近战报", heading);
             if (reports.Count == 0)
             {
-                GUI.Label(new Rect(x, y + 45, width, 54), "攻打敌方领地后，双方都会收到战报。", note);
+                GUI.Label(new Rect(x, y + 45, width, 54),
+                    matchFinished ? "本局暂无战报。" : "攻打敌方领地后，双方都会收到战报。", note);
                 return;
             }
             index = Mathf.Clamp(index, 0, reports.Count - 1);
@@ -559,7 +560,8 @@ namespace Slg
             GUI.Label(new Rect(x, y + 169, width, 72), survivors, note);
             if (DrawButton(new Rect(x, y + 248, 68, 38), "上一份", false, index > 0)) index--;
             if (DrawButton(new Rect(x + 74, y + 248, 68, 38), "下一份", false, index < reports.Count - 1)) index++;
-            if (DrawButton(new Rect(x + 150, y + 248, width - 150, 38), "定位地块", true, tiles.ContainsKey(report.TargetTileId)))
+            if (!matchFinished && DrawButton(new Rect(x + 150, y + 248, width - 150, 38), "定位地块", true,
+                tiles.ContainsKey(report.TargetTileId)))
                 Locate(report.TargetTileId, Tab.Reports);
         }
 
