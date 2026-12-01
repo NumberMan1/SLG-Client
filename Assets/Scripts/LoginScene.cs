@@ -34,6 +34,7 @@ namespace Slg
         private readonly List<WorldBattleReport> battleReports = new(BattleReportLimit);
         private int battleReportIndex;
         private (MarchOrder Order, string Account, string Instance)? pendingMarch;
+        private string pendingRematch;
         private long serverTimeMs;
         private double serverTimeReceivedAt;
 
@@ -52,6 +53,7 @@ namespace Slg
         private GUIStyle secondaryButton;
         private GUIStyle message;
         private GUIStyle worldTitle;
+        private GUIStyle matchTitle;
 
         private void Awake()
         {
@@ -174,16 +176,20 @@ namespace Slg
             double nextSnapshotAt = 0;
             bool waitingForSeat = false;
             string lastAttempt = null;
+            string lastRematch = null;
             try
             {
                 while (this && ReferenceEquals(connection, opened))
                 {
                     // 重连后沿用待确认指令的原实例，即使当前地图实例已经变化也能查询回执。
                     var order = pendingMarch?.Order;
-                    var knownInstance = pendingMarch?.Instance ?? world?.Instance ?? "";
-                    if (Time.realtimeSinceStartupAsDouble >= nextSnapshotAt || (order != null && order.CommandId != lastAttempt))
+                    var rematch = pendingRematch;
+                    var knownInstance = rematch ?? pendingMarch?.Instance ?? world?.Instance ?? "";
+                    if (Time.realtimeSinceStartupAsDouble >= nextSnapshotAt || (order != null && order.CommandId != lastAttempt) ||
+                        (rematch != null && rematch != lastRematch))
                     {
                         lastAttempt = order?.CommandId;
+                        lastRematch = rematch;
                         var reply = await opened.UpdateWorldAsync(new WorldRequest
                         {
                             KnownInstance = knownInstance,
@@ -191,10 +197,11 @@ namespace Slg
                             KnownTileRevision = world?.Instance == knownInstance && world.Tiles.Count > 0 ? world.TileRevision : 0,
                             KnownBattleId = battleReports.Count == 0 ? 0 : battleReports[^1].BattleId,
                             KnownReportId = battleReports.Count == 0 ? 0 : ReportCursor(battleReports[^1]),
-                            Order = order
+                            Order = order,
+                            Rematch = rematch != null
                         });
                         if (!this || !ReferenceEquals(connection, opened)) return;
-                        ApplyWorldReply(reply, order);
+                        ApplyWorldReply(reply, order, rematch != null);
                         if (reply.Result == WorldResult.Full) waitingForSeat = true;
                         else if (reply.Snapshot != null) waitingForSeat = false;
                         // 满员时错开复查时刻，间隔保持在网关的 15 秒读超时内。
@@ -217,7 +224,7 @@ namespace Slg
             }
         }
 
-        private void ApplyWorldReply(WorldReply reply, MarchOrder order)
+        private void ApplyWorldReply(WorldReply reply, MarchOrder order, bool rematch)
         {
             if (reply.ServerTimeMs != 0)
             {
@@ -228,6 +235,7 @@ namespace Slg
             bool changed = reply.Result == WorldResult.WorldChanged;
             bool sameWorld = world != null && (reply.Snapshot == null || world.Instance == reply.Snapshot.Instance);
             var snapshot = reply.Snapshot;
+            bool nextMatch = world?.Match != null && snapshot?.Match != null && world.Match.Number != snapshot.Match.Number;
             if (sameWorld && snapshot != null && snapshot.Tiles.Count == 0 && snapshot.HasTileRevision &&
                 world.HasTileRevision && snapshot.TileRevision == world.TileRevision)
             {
@@ -245,9 +253,18 @@ namespace Slg
                 if (reply.HasAvailableTroops) world.AvailableTroops = reply.AvailableTroops;
                 ApplyBattleReports(reply, sameWorld);
             }
+            if (nextMatch)
+            {
+                pendingMarch = null;
+                pendingRematch = null;
+                failed = false;
+                status = "新一局已开始";
+                return;
+            }
             if (changed)
             {
                 pendingMarch = null;
+                pendingRematch = null;
                 failed = false;
                 status = "世界实例已变更，请重新选择地块。";
                 return;
@@ -257,6 +274,13 @@ namespace Slg
                 // 上游响应可能丢失，重试时沿用原指令 ID。
                 status = "暂时无法连接游戏世界，正在重试…";
                 failed = true;
+                return;
+            }
+            if (rematch)
+            {
+                pendingRematch = null;
+                failed = reply.Result != WorldResult.Ok;
+                status = failed ? "再战确认未成功，请重试。" : "已确认再战";
                 return;
             }
             if (order != null || failed || world == null)
@@ -274,6 +298,7 @@ namespace Slg
                     WorldResult.ReinforcementClosed => "这场战斗已停止接收援军。",
                     WorldResult.BattleCapacity => "该方参战兵力已达上限。",
                     WorldResult.BattleClosed => "这场战斗已结束。",
+                    WorldResult.MatchFinished => "本局已结束。",
                     _ => "行军指令被拒绝。"
                 };
             }
@@ -316,6 +341,7 @@ namespace Slg
             SetWorld(null);
             battleReports.Clear();
             battleReportIndex = 0;
+            pendingRematch = null;
             if (!keepPendingMarch) pendingMarch = null;
             failed = false;
             status = "连接已关闭";
@@ -422,7 +448,9 @@ namespace Slg
         private void DrawWorld(float width, float height, bool compact)
         {
             Fill(new Rect(0, 0, width, height), new Color32(13, 18, 18, 255));
-            float headerHeight = compact ? 105 : 74;
+            var match = world.Match;
+            float sessionHeight = compact ? 105 : 74;
+            float headerHeight = sessionHeight + (match == null ? 0 : 52);
             Fill(new Rect(0, 0, width, headerHeight), new Color32(25, 33, 31, 255));
             Fill(new Rect(0, 0, width, 3), Gold);
             Fill(new Rect(0, headerHeight - 1, width, 1), new Color32(58, 68, 61, 255));
@@ -443,6 +471,15 @@ namespace Slg
 
             double now = serverTimeMs + (Time.realtimeSinceStartupAsDouble - serverTimeReceivedAt) * 1000;
             var bounds = new Rect(16, headerHeight + 14, width - 32, height - headerHeight - 30);
+            if (match != null)
+            {
+                DrawMatchObjective(new Rect(20, sessionHeight, width - 40, 48), match, now);
+                if (match.Winner != 0)
+                {
+                    DrawMatchResult(bounds, match);
+                    return;
+                }
+            }
             var dispatch = worldView.Draw(bounds, compact, pendingMarch.HasValue, now, battleReports, ref battleReportIndex);
             if (dispatch is { } chosen)
             {
@@ -456,6 +493,54 @@ namespace Slg
                 };
                 pendingMarch = (order, connection.Session.Account, world.Instance);
                 status = chosen.Retreat ? "正在提交撤退指令…" : "正在提交行军…";
+                failed = false;
+            }
+        }
+
+        private void DrawMatchObjective(Rect area, WorldMatch match, double now)
+        {
+            Fill(new Rect(area.x, area.y, area.width, 1), new Color32(58, 68, 61, 255));
+            GUI.Label(new Rect(area.x, area.y + 6, 225, 27), $"第 {match.Number} 局 · 守住白石渡 {match.HoldSeconds} 秒", label);
+            double remaining = Math.Max(0, (match.HoldEndsAtMs - now) / 1000);
+            bool contested = false;
+            foreach (var battle in world.Battles)
+            {
+                if (battle.TargetTileId != match.ObjectiveTileId) continue;
+                contested = true;
+                break;
+            }
+            string detail = match.Winner != 0 ? "本局已结算" : !match.BothPlayersPresent ? "等待对手加入" : contested ? "交战中 · 计时中断" :
+                match.Holder == 0 ? "待占领" : remaining == 0 ? "等待结算" :
+                $"{(match.Holder == world.YourPlayer ? "我方" : "敌方")}还需坚守 {Math.Ceiling(remaining)} 秒";
+            GUI.Label(new Rect(area.x + 230, area.y + 6, area.width - 230, 27), detail, label);
+            var bar = new Rect(area.x, area.y + 36, area.width, 3);
+            Fill(bar, new Color32(58, 68, 61, 255));
+            if (match.Holder == 0 || match.HoldSeconds == 0) return;
+            bar.width *= Mathf.Clamp01(1 - (float)(remaining / match.HoldSeconds));
+            Fill(bar, match.Holder == world.YourPlayer ? Gold : new Color32(255, 153, 127, 255));
+        }
+
+        private void DrawMatchResult(Rect bounds, WorldMatch match)
+        {
+            var card = new Rect(bounds.center.x - 242, bounds.center.y - 137, 484, 274);
+            Fill(card, new Color32(25, 33, 31, 255));
+            Fill(new Rect(card.x, card.y, card.width, 2), Gold);
+            bool won = world.YourPlayer == match.Winner;
+            GUI.Label(new Rect(card.x, card.y + 26, card.width, 65), won ? "胜利" : "战败", matchTitle);
+            GUI.Label(new Rect(card.x + 30, card.y + 110, card.width - 60, 30),
+                $"{(won ? "我方" : "敌方")}守住白石渡，赢得第 {match.Number} 局。", label);
+            bool ready = match.ReadyPlayers.Contains(world.YourPlayer);
+            GUI.Label(new Rect(card.x + 30, card.y + 153, card.width - 60, 26),
+                ready ? "已确认，等待对手再战。" : match.ReadyPlayers.Count > 0 ? "对手已确认再战。" : "双方确认后开启新一局。", body);
+            var confirm = new Rect(card.x + 30, card.y + 201, card.width - 60, 42);
+            bool wasEnabled = GUI.enabled;
+            GUI.enabled = wasEnabled && !ready && pendingRematch == null && !pendingMarch.HasValue;
+            bool confirmed = DrawButton(confirm, ready ? "已确认" : pendingRematch != null ? "正在确认…" : "再战一局");
+            GUI.enabled = wasEnabled;
+            if (confirmed)
+            {
+                pendingRematch = world.Instance;
+                status = "正在确认再战…";
                 failed = false;
             }
         }
@@ -491,6 +576,7 @@ namespace Slg
             message = Text(interfaceFont, 15, Muted);
             message.wordWrap = true;
             worldTitle = Text(interfaceFont, 32, Paper, FontStyle.Bold);
+            matchTitle = Text(interfaceFont, 48, Gold, FontStyle.Bold, TextAnchor.MiddleCenter);
         }
 
         private static GUIStyle Text(Font font, int size, Color color,
