@@ -24,104 +24,130 @@ namespace Slg.Protocol {
     static WorldReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "ChFwcm90by93b3JsZC5wcm90bxIMc2xnLndvcmxkLnYxIt4BCgpNYXJjaE9y",
+            "ChFwcm90by93b3JsZC5wcm90bxIMc2xnLndvcmxkLnYxIpMCCgpNYXJjaE9y",
             "ZGVyEhIKCmNvbW1hbmRfaWQYASABKAkSFgoOdGFyZ2V0X3RpbGVfaWQYAiAB",
             "KA0SDgoGdHJvb3BzGAMgASgNEhQKDHJvdW5kX2JhdHRsZRgEIAEoCBIbChNy",
             "ZWluZm9yY2VfYmF0dGxlX2lkGAUgASgEEhkKEWNvbnRpbnVvdXNfYmF0dGxl",
             "GAYgASgIEhkKEXJldHJlYXRfYmF0dGxlX2lkGAcgASgEEisKCnRyb29wX3R5",
-            "cGUYCCABKA4yFy5zbGcud29ybGQudjEuVHJvb3BUeXBlIpYCCgxXb3JsZFJl",
-            "cXVlc3QSFgoOa25vd25faW5zdGFuY2UYASABKAkSFgoOa25vd25fcmV2aXNp",
-            "b24YAiABKAQSJwoFb3JkZXIYAyABKAsyGC5zbGcud29ybGQudjEuTWFyY2hP",
-            "cmRlchIcCg9rbm93bl9iYXR0bGVfaWQYBCABKARIAIgBARIcCg9rbm93bl9y",
-            "ZXBvcnRfaWQYBSABKARIAYgBARIgChNrbm93bl90aWxlX3JldmlzaW9uGAYg",
-            "ASgESAKIAQESDwoHcmVtYXRjaBgHIAEoCEISChBfa25vd25fYmF0dGxlX2lk",
-            "QhIKEF9rbm93bl9yZXBvcnRfaWRCFgoUX2tub3duX3RpbGVfcmV2aXNpb24i",
-            "TAoMV29ybGRDb21tYW5kEg8KB2FjY291bnQYASABKAkSKwoHcmVxdWVzdBgC",
-            "IAEoCzIaLnNsZy53b3JsZC52MS5Xb3JsZFJlcXVlc3QivwEKCVdvcmxkVGls",
-            "ZRIKCgJpZBgBIAEoDRIJCgFxGAIgASgREgkKAXIYAyABKBESDQoFb3duZXIY",
-            "BCABKA0SDAoEaG9tZRgFIAEoDRIQCghnYXJyaXNvbhgGIAEoDRIuCg1nYXJy",
-            "aXNvbl90eXBlGAcgASgOMhcuc2xnLndvcmxkLnYxLlRyb29wVHlwZRIxCgd0",
-            "ZXJyYWluGAggASgOMiAuc2xnLndvcmxkLnYxLkJhdHRsZWZpZWxkVGVycmFp",
-            "biLOAQoKV29ybGRNYXJjaBIOCgZwbGF5ZXIYASABKA0SFgoOc291cmNlX3Rp",
-            "bGVfaWQYAiABKA0SFgoOdGFyZ2V0X3RpbGVfaWQYAyABKA0SFQoNYXJyaXZl",
-            "c19hdF9tcxgEIAEoAxIOCgZ0cm9vcHMYBSABKA0SDwoHaG9zdGlsZRgGIAEo",
-            "CBIbChNyZWluZm9yY2VfYmF0dGxlX2lkGAcgASgEEisKCnRyb29wX3R5cGUY",
-            "CCABKA4yFy5zbGcud29ybGQudjEuVHJvb3BUeXBlIvQDCgtXb3JsZEJhdHRs",
-            "ZRIRCgliYXR0bGVfaWQYASABKAQSFgoOdGFyZ2V0X3RpbGVfaWQYAiABKA0S",
-            "EAoIYXR0YWNrZXIYAyABKA0SEAoIZGVmZW5kZXIYBCABKA0SDQoFcm91bmQY",
-            "BSABKA0SDgoGcm91bmRzGAYgASgNEhgKEHJvdW5kX2VuZHNfYXRfbXMYByAB",
-            "KAMSFwoPYXR0YWNrZXJfdHJvb3BzGAggASgNEhcKD2RlZmVuZGVyX3Ryb29w",
-            "cxgJIAEoDRIYChBhdHRhY2tlcl93YWl0aW5nGAogASgNEhgKEGRlZmVuZGVy",
-            "X3dhaXRpbmcYCyABKA0SEgoKY29udGludW91cxgMIAEoCBIuCg1hdHRhY2tl",
-            "cl90eXBlGA0gASgOMhcuc2xnLndvcmxkLnYxLlRyb29wVHlwZRIuCg1kZWZl",
-            "bmRlcl90eXBlGA4gASgOMhcuc2xnLndvcmxkLnYxLlRyb29wVHlwZRIxCgd0",
-            "ZXJyYWluGA8gASgOMiAuc2xnLndvcmxkLnYxLkJhdHRsZWZpZWxkVGVycmFp",
-            "bhIcChRsYXN0X2F0dGFja2VyX2xvc3NlcxgQIAEoDRIcChRsYXN0X2RlZmVu",
-            "ZGVyX2xvc3NlcxgRIAEoDRIUCgxydWxlX3ZlcnNpb24YEiABKA0ipwQKEVdv",
-            "cmxkQmF0dGxlUmVwb3J0EhEKCWJhdHRsZV9pZBgBIAEoBBIWCg50YXJnZXRf",
-            "dGlsZV9pZBgCIAEoDRIQCghhdHRhY2tlchgDIAEoDRIQCghkZWZlbmRlchgE",
-            "IAEoDRIXCg9hdHRhY2tlcl90cm9vcHMYBSABKA0SFwoPZGVmZW5kZXJfdHJv",
-            "b3BzGAYgASgNEhoKEmF0dGFja2VyX3N1cnZpdm9ycxgHIAEoDRIaChJkZWZl",
-            "bmRlcl9zdXJ2aXZvcnMYCCABKA0SEAoIY2FwdHVyZWQYCSABKAgSFAoMcnVs",
-            "ZV92ZXJzaW9uGAogASgNEgwKBHNlZWQYCyABKAQSDgoGcm91bmRzGAwgASgN",
-            "Eh8KF2F0dGFja2VyX3JlaW5mb3JjZW1lbnRzGA0gASgNEh8KF2RlZmVuZGVy",
-            "X3JlaW5mb3JjZW1lbnRzGA4gASgNEhgKEHJldHJlYXRlZF9wbGF5ZXIYDyAB",
-            "KA0SEQoJcmVwb3J0X2lkGBAgASgEEi4KDWF0dGFja2VyX3R5cGUYESABKA4y",
-            "Fy5zbGcud29ybGQudjEuVHJvb3BUeXBlEi4KDWRlZmVuZGVyX3R5cGUYEiAB",
-            "KA4yFy5zbGcud29ybGQudjEuVHJvb3BUeXBlEjEKB3RlcnJhaW4YEyABKA4y",
-            "IC5zbGcud29ybGQudjEuQmF0dGxlZmllbGRUZXJyYWluEhEKCWV4Y2hhbmdl",
-            "cxgUIAEoDSLHAQoKV29ybGRNYXRjaBIOCgZudW1iZXIYASABKAQSGQoRb2Jq",
-            "ZWN0aXZlX3RpbGVfaWQYAiABKA0SFAoMaG9sZF9zZWNvbmRzGAMgASgNEg4K",
-            "BmhvbGRlchgEIAEoDRIXCg9ob2xkX2VuZHNfYXRfbXMYBSABKAMSDgoGd2lu",
-            "bmVyGAYgASgNEhUKDXJlYWR5X3BsYXllcnMYByADKA0SHAoUYm90aF9wbGF5",
-            "ZXJzX3ByZXNlbnQYCCABKAgSCgoCaWQYCSABKAkimQMKDVdvcmxkU25hcHNo",
-            "b3QSEAoIaW5zdGFuY2UYASABKAkSEAoIcmV2aXNpb24YAiABKAQSEwoLeW91",
-            "cl9wbGF5ZXIYAyABKA0SJgoFdGlsZXMYBCADKAsyFy5zbGcud29ybGQudjEu",
-            "V29ybGRUaWxlEikKB21hcmNoZXMYBSADKAsyGC5zbGcud29ybGQudjEuV29y",
-            "bGRNYXJjaBIYChBhdmFpbGFibGVfdHJvb3BzGAYgASgNEhYKDnRyb29wX2Nh",
-            "cGFjaXR5GAcgASgNEjQKC2xhc3RfYmF0dGxlGAggASgLMh8uc2xnLndvcmxk",
-            "LnYxLldvcmxkQmF0dGxlUmVwb3J0EioKB2JhdHRsZXMYCSADKAsyGS5zbGcu",
-            "d29ybGQudjEuV29ybGRCYXR0bGUSGgoNdGlsZV9yZXZpc2lvbhgKIAEoBEgA",
-            "iAEBEicKBW1hdGNoGAsgASgLMhguc2xnLndvcmxkLnYxLldvcmxkTWF0Y2gS",
-            "EQoJeW91cl9zZWF0GAwgASgEQhAKDl90aWxlX3JldmlzaW9uIusBCgpXb3Js",
-            "ZFJlcGx5EikKBnJlc3VsdBgBIAEoDjIZLnNsZy53b3JsZC52MS5Xb3JsZFJl",
-            "c3VsdBIWCg5zZXJ2ZXJfdGltZV9tcxgCIAEoAxItCghzbmFwc2hvdBgDIAEo",
-            "CzIbLnNsZy53b3JsZC52MS5Xb3JsZFNuYXBzaG90Eh0KEGF2YWlsYWJsZV90",
-            "cm9vcHMYBCABKA1IAIgBARI3Cg5iYXR0bGVfcmVwb3J0cxgFIAMoCzIfLnNs",
-            "Zy53b3JsZC52MS5Xb3JsZEJhdHRsZVJlcG9ydEITChFfYXZhaWxhYmxlX3Ry",
-            "b29wcypsCg5Xb3JsZE1lc3NhZ2VJZBIgChxXT1JMRF9NRVNTQUdFX0lEX1VO",
-            "U1BFQ0lGSUVEEAASHAoYV09STERfTUVTU0FHRV9JRF9SRVFVRVNUEAMSGgoW",
-            "V09STERfTUVTU0FHRV9JRF9SRVBMWRAEKqYDCgtXb3JsZFJlc3VsdBITCg9X",
-            "T1JMRF9SRVNVTFRfT0sQABIVChFXT1JMRF9SRVNVTFRfRlVMTBABEh8KG1dP",
-            "UkxEX1JFU1VMVF9JTlZBTElEX1RBUkdFVBACEiEKHVdPUkxEX1JFU1VMVF9B",
-            "TFJFQURZX01BUkNISU5HEAMSGQoVV09STERfUkVTVUxUX1JFU0VSVkVEEAQS",
-            "HgoaV09STERfUkVTVUxUX0lOVkFMSURfT1JERVIQBRIeChpXT1JMRF9SRVNV",
-            "TFRfV09STERfQ0hBTkdFRBAGEhwKGFdPUkxEX1JFU1VMVF9VTkFWQUlMQUJM",
-            "RRAHEiQKIFdPUkxEX1JFU1VMVF9JTlNVRkZJQ0lFTlRfVFJPT1BTEAgSJQoh",
-            "V09STERfUkVTVUxUX1JFSU5GT1JDRU1FTlRfQ0xPU0VEEAkSIAocV09STERf",
-            "UkVTVUxUX0JBVFRMRV9DQVBBQ0lUWRAKEh4KGldPUkxEX1JFU1VMVF9CQVRU",
-            "TEVfQ0xPU0VEEAsSHwobV09STERfUkVTVUxUX01BVENIX0ZJTklTSEVEEAwq",
-            "aQoJVHJvb3BUeXBlEhoKFlRST09QX1RZUEVfVU5TUEVDSUZJRUQQABIUChBU",
-            "Uk9PUF9UWVBFX1NQRUFSEAESEgoOVFJPT1BfVFlQRV9CT1cQAhIWChJUUk9P",
-            "UF9UWVBFX0NBVkFMUlkQAyqTAQoSQmF0dGxlZmllbGRUZXJyYWluEh4KGkJB",
-            "VFRMRUZJRUxEX1RFUlJBSU5fUExBSU5TEAASIAocQkFUVExFRklFTERfVEVS",
-            "UkFJTl9ISUdITEFORBABEh0KGUJBVFRMRUZJRUxEX1RFUlJBSU5fV09PRFMQ",
-            "AhIcChhCQVRUTEVGSUVMRF9URVJSQUlOX0ZPUkQQA0JBWjBnaXRodWIuY29t",
-            "L051bWJlck1hbjEvc2xnLXNlcnZlci9wcm90bztzZXNzaW9ucGKqAgxTbGcu",
-            "UHJvdG9jb2xiBnByb3RvMw=="));
+            "cGUYCCABKA4yFy5zbGcud29ybGQudjEuVHJvb3BUeXBlEjMKDmVjb25vbXlf",
+            "YWN0aW9uGAkgASgOMhsuc2xnLndvcmxkLnYxLkVjb25vbXlBY3Rpb24i3gIK",
+            "DFdvcmxkUmVxdWVzdBIWCg5rbm93bl9pbnN0YW5jZRgBIAEoCRIWCg5rbm93",
+            "bl9yZXZpc2lvbhgCIAEoBBInCgVvcmRlchgDIAEoCzIYLnNsZy53b3JsZC52",
+            "MS5NYXJjaE9yZGVyEhwKD2tub3duX2JhdHRsZV9pZBgEIAEoBEgAiAEBEhwK",
+            "D2tub3duX3JlcG9ydF9pZBgFIAEoBEgBiAEBEiAKE2tub3duX3RpbGVfcmV2",
+            "aXNpb24YBiABKARIAogBARIPCgdyZW1hdGNoGAcgASgIEgwKBHJvb20YCCAB",
+            "KAkSEAoIYWxsaWFuY2UYCSABKA0SEgoKbGlzdF9yb29tcxgKIAEoCBISCgps",
+            "ZWF2ZV9zZWF0GAsgASgEQhIKEF9rbm93bl9iYXR0bGVfaWRCEgoQX2tub3du",
+            "X3JlcG9ydF9pZEIWChRfa25vd25fdGlsZV9yZXZpc2lvbiI+CglXb3JsZFJv",
+            "b20SCgoCaWQYASABKAkSEAoIY2FwYWNpdHkYAiABKA0SEwoLdW5hdmFpbGFi",
+            "bGUYAyABKAgiPAoLV29ybGRQbGF5ZXISCgoCaWQYASABKA0SDwoHYWNjb3Vu",
+            "dBgCIAEoCRIQCghhbGxpYW5jZRgDIAEoDSJuCgxXb3JsZEVjb25vbXkSDQoF",
+            "Z3JhaW4YASABKA0SDgoGaW5jb21lGAIgASgNEhQKDHJlY3J1aXRfY29zdBgD",
+            "IAEoDRIWCg5yZWNydWl0X3Ryb29wcxgEIAEoDRIRCglmYXJtX2Nvc3QYBSAB",
+            "KA0iTAoMV29ybGRDb21tYW5kEg8KB2FjY291bnQYASABKAkSKwoHcmVxdWVz",
+            "dBgCIAEoCzIaLnNsZy53b3JsZC52MS5Xb3JsZFJlcXVlc3QizQEKCVdvcmxk",
+            "VGlsZRIKCgJpZBgBIAEoDRIJCgFxGAIgASgREgkKAXIYAyABKBESDQoFb3du",
+            "ZXIYBCABKA0SDAoEaG9tZRgFIAEoDRIQCghnYXJyaXNvbhgGIAEoDRIuCg1n",
+            "YXJyaXNvbl90eXBlGAcgASgOMhcuc2xnLndvcmxkLnYxLlRyb29wVHlwZRIx",
+            "Cgd0ZXJyYWluGAggASgOMiAuc2xnLndvcmxkLnYxLkJhdHRsZWZpZWxkVGVy",
+            "cmFpbhIMCgRmYXJtGAkgASgIIs4BCgpXb3JsZE1hcmNoEg4KBnBsYXllchgB",
+            "IAEoDRIWCg5zb3VyY2VfdGlsZV9pZBgCIAEoDRIWCg50YXJnZXRfdGlsZV9p",
+            "ZBgDIAEoDRIVCg1hcnJpdmVzX2F0X21zGAQgASgDEg4KBnRyb29wcxgFIAEo",
+            "DRIPCgdob3N0aWxlGAYgASgIEhsKE3JlaW5mb3JjZV9iYXR0bGVfaWQYByAB",
+            "KAQSKwoKdHJvb3BfdHlwZRgIIAEoDjIXLnNsZy53b3JsZC52MS5Ucm9vcFR5",
+            "cGUihAQKC1dvcmxkQmF0dGxlEhEKCWJhdHRsZV9pZBgBIAEoBBIWCg50YXJn",
+            "ZXRfdGlsZV9pZBgCIAEoDRIQCghhdHRhY2tlchgDIAEoDRIQCghkZWZlbmRl",
+            "chgEIAEoDRINCgVyb3VuZBgFIAEoDRIOCgZyb3VuZHMYBiABKA0SGAoQcm91",
+            "bmRfZW5kc19hdF9tcxgHIAEoAxIXCg9hdHRhY2tlcl90cm9vcHMYCCABKA0S",
+            "FwoPZGVmZW5kZXJfdHJvb3BzGAkgASgNEhgKEGF0dGFja2VyX3dhaXRpbmcY",
+            "CiABKA0SGAoQZGVmZW5kZXJfd2FpdGluZxgLIAEoDRISCgpjb250aW51b3Vz",
+            "GAwgASgIEi4KDWF0dGFja2VyX3R5cGUYDSABKA4yFy5zbGcud29ybGQudjEu",
+            "VHJvb3BUeXBlEi4KDWRlZmVuZGVyX3R5cGUYDiABKA4yFy5zbGcud29ybGQu",
+            "djEuVHJvb3BUeXBlEjEKB3RlcnJhaW4YDyABKA4yIC5zbGcud29ybGQudjEu",
+            "QmF0dGxlZmllbGRUZXJyYWluEhwKFGxhc3RfYXR0YWNrZXJfbG9zc2VzGBAg",
+            "ASgNEhwKFGxhc3RfZGVmZW5kZXJfbG9zc2VzGBEgASgNEhQKDHJ1bGVfdmVy",
+            "c2lvbhgSIAEoDRIOCgZhbGxpZXMYEyADKA0itwQKEVdvcmxkQmF0dGxlUmVw",
+            "b3J0EhEKCWJhdHRsZV9pZBgBIAEoBBIWCg50YXJnZXRfdGlsZV9pZBgCIAEo",
+            "DRIQCghhdHRhY2tlchgDIAEoDRIQCghkZWZlbmRlchgEIAEoDRIXCg9hdHRh",
+            "Y2tlcl90cm9vcHMYBSABKA0SFwoPZGVmZW5kZXJfdHJvb3BzGAYgASgNEhoK",
+            "EmF0dGFja2VyX3N1cnZpdm9ycxgHIAEoDRIaChJkZWZlbmRlcl9zdXJ2aXZv",
+            "cnMYCCABKA0SEAoIY2FwdHVyZWQYCSABKAgSFAoMcnVsZV92ZXJzaW9uGAog",
+            "ASgNEgwKBHNlZWQYCyABKAQSDgoGcm91bmRzGAwgASgNEh8KF2F0dGFja2Vy",
+            "X3JlaW5mb3JjZW1lbnRzGA0gASgNEh8KF2RlZmVuZGVyX3JlaW5mb3JjZW1l",
+            "bnRzGA4gASgNEhgKEHJldHJlYXRlZF9wbGF5ZXIYDyABKA0SEQoJcmVwb3J0",
+            "X2lkGBAgASgEEi4KDWF0dGFja2VyX3R5cGUYESABKA4yFy5zbGcud29ybGQu",
+            "djEuVHJvb3BUeXBlEi4KDWRlZmVuZGVyX3R5cGUYEiABKA4yFy5zbGcud29y",
+            "bGQudjEuVHJvb3BUeXBlEjEKB3RlcnJhaW4YEyABKA4yIC5zbGcud29ybGQu",
+            "djEuQmF0dGxlZmllbGRUZXJyYWluEhEKCWV4Y2hhbmdlcxgUIAEoDRIOCgZh",
+            "bGxpZXMYFSADKA0i4QEKCldvcmxkTWF0Y2gSDgoGbnVtYmVyGAEgASgEEhkK",
+            "EW9iamVjdGl2ZV90aWxlX2lkGAIgASgNEhQKDGhvbGRfc2Vjb25kcxgDIAEo",
+            "DRIOCgZob2xkZXIYBCABKA0SFwoPaG9sZF9lbmRzX2F0X21zGAUgASgDEg4K",
+            "Bndpbm5lchgGIAEoDRIVCg1yZWFkeV9wbGF5ZXJzGAcgAygNEhwKFGJvdGhf",
+            "cGxheWVyc19wcmVzZW50GAggASgIEgoKAmlkGAkgASgJEhgKEHdpbm5pbmdf",
+            "YWxsaWFuY2UYCiABKA0i6gMKDVdvcmxkU25hcHNob3QSEAoIaW5zdGFuY2UY",
+            "ASABKAkSEAoIcmV2aXNpb24YAiABKAQSEwoLeW91cl9wbGF5ZXIYAyABKA0S",
+            "JgoFdGlsZXMYBCADKAsyFy5zbGcud29ybGQudjEuV29ybGRUaWxlEikKB21h",
+            "cmNoZXMYBSADKAsyGC5zbGcud29ybGQudjEuV29ybGRNYXJjaBIYChBhdmFp",
+            "bGFibGVfdHJvb3BzGAYgASgNEhYKDnRyb29wX2NhcGFjaXR5GAcgASgNEjQK",
+            "C2xhc3RfYmF0dGxlGAggASgLMh8uc2xnLndvcmxkLnYxLldvcmxkQmF0dGxl",
+            "UmVwb3J0EioKB2JhdHRsZXMYCSADKAsyGS5zbGcud29ybGQudjEuV29ybGRC",
+            "YXR0bGUSGgoNdGlsZV9yZXZpc2lvbhgKIAEoBEgAiAEBEicKBW1hdGNoGAsg",
+            "ASgLMhguc2xnLndvcmxkLnYxLldvcmxkTWF0Y2gSEQoJeW91cl9zZWF0GAwg",
+            "ASgEEgwKBHJvb20YDSABKAkSKgoHcGxheWVycxgOIAMoCzIZLnNsZy53b3Js",
+            "ZC52MS5Xb3JsZFBsYXllchIVCg15b3VyX2FsbGlhbmNlGA8gASgNQhAKDl90",
+            "aWxlX3JldmlzaW9uIugCCgpXb3JsZFJlcGx5EikKBnJlc3VsdBgBIAEoDjIZ",
+            "LnNsZy53b3JsZC52MS5Xb3JsZFJlc3VsdBIWCg5zZXJ2ZXJfdGltZV9tcxgC",
+            "IAEoAxItCghzbmFwc2hvdBgDIAEoCzIbLnNsZy53b3JsZC52MS5Xb3JsZFNu",
+            "YXBzaG90Eh0KEGF2YWlsYWJsZV90cm9vcHMYBCABKA1IAIgBARI3Cg5iYXR0",
+            "bGVfcmVwb3J0cxgFIAMoCzIfLnNsZy53b3JsZC52MS5Xb3JsZEJhdHRsZVJl",
+            "cG9ydBIrCgdlY29ub215GAYgASgLMhouc2xnLndvcmxkLnYxLldvcmxkRWNv",
+            "bm9teRImCgVyb29tcxgHIAMoCzIXLnNsZy53b3JsZC52MS5Xb3JsZFJvb20S",
+            "EwoLYWN0aXZlX3Jvb20YCCABKAkSEQoJbGVmdF9yb29tGAkgASgIQhMKEV9h",
+            "dmFpbGFibGVfdHJvb3BzKmwKDldvcmxkTWVzc2FnZUlkEiAKHFdPUkxEX01F",
+            "U1NBR0VfSURfVU5TUEVDSUZJRUQQABIcChhXT1JMRF9NRVNTQUdFX0lEX1JF",
+            "UVVFU1QQAxIaChZXT1JMRF9NRVNTQUdFX0lEX1JFUExZEAQqtQUKC1dvcmxk",
+            "UmVzdWx0EhMKD1dPUkxEX1JFU1VMVF9PSxAAEhUKEVdPUkxEX1JFU1VMVF9G",
+            "VUxMEAESHwobV09STERfUkVTVUxUX0lOVkFMSURfVEFSR0VUEAISIQodV09S",
+            "TERfUkVTVUxUX0FMUkVBRFlfTUFSQ0hJTkcQAxIZChVXT1JMRF9SRVNVTFRf",
+            "UkVTRVJWRUQQBBIeChpXT1JMRF9SRVNVTFRfSU5WQUxJRF9PUkRFUhAFEh4K",
+            "GldPUkxEX1JFU1VMVF9XT1JMRF9DSEFOR0VEEAYSHAoYV09STERfUkVTVUxU",
+            "X1VOQVZBSUxBQkxFEAcSJAogV09STERfUkVTVUxUX0lOU1VGRklDSUVOVF9U",
+            "Uk9PUFMQCBIlCiFXT1JMRF9SRVNVTFRfUkVJTkZPUkNFTUVOVF9DTE9TRUQQ",
+            "CRIgChxXT1JMRF9SRVNVTFRfQkFUVExFX0NBUEFDSVRZEAoSHgoaV09STERf",
+            "UkVTVUxUX0JBVFRMRV9DTE9TRUQQCxIfChtXT1JMRF9SRVNVTFRfTUFUQ0hf",
+            "RklOSVNIRUQQDBIfChtXT1JMRF9SRVNVTFRfUk9PTV9OT1RfRk9VTkQQDRIe",
+            "ChpXT1JMRF9SRVNVTFRfQUxMSUFOQ0VfRlVMTBAOEiMKH1dPUkxEX1JFU1VM",
+            "VF9JTlNVRkZJQ0lFTlRfR1JBSU4QDxIeChpXT1JMRF9SRVNVTFRfQkFSUkFD",
+            "S1NfRlVMTBAQEh4KGldPUkxEX1JFU1VMVF9MRUFWRV9CTE9DS0VEEBESKAok",
+            "V09STERfUkVTVUxUX1JPT01fT0NDVVBJRURfRUxTRVdIRVJFEBISIQodV09S",
+            "TERfUkVTVUxUX1JPT01fVU5BVkFJTEFCTEUQExIaChZXT1JMRF9SRVNVTFRf",
+            "U0VBVF9MT1NUEBQqagoNRWNvbm9teUFjdGlvbhIeChpFQ09OT01ZX0FDVElP",
+            "Tl9VTlNQRUNJRklFRBAAEhoKFkVDT05PTVlfQUNUSU9OX1JFQ1JVSVQQARId",
+            "ChlFQ09OT01ZX0FDVElPTl9CVUlMRF9GQVJNEAIqaQoJVHJvb3BUeXBlEhoK",
+            "FlRST09QX1RZUEVfVU5TUEVDSUZJRUQQABIUChBUUk9PUF9UWVBFX1NQRUFS",
+            "EAESEgoOVFJPT1BfVFlQRV9CT1cQAhIWChJUUk9PUF9UWVBFX0NBVkFMUlkQ",
+            "AyqTAQoSQmF0dGxlZmllbGRUZXJyYWluEh4KGkJBVFRMRUZJRUxEX1RFUlJB",
+            "SU5fUExBSU5TEAASIAocQkFUVExFRklFTERfVEVSUkFJTl9ISUdITEFORBAB",
+            "Eh0KGUJBVFRMRUZJRUxEX1RFUlJBSU5fV09PRFMQAhIcChhCQVRUTEVGSUVM",
+            "RF9URVJSQUlOX0ZPUkQQA0JBWjBnaXRodWIuY29tL051bWJlck1hbjEvc2xn",
+            "LXNlcnZlci9wcm90bztzZXNzaW9ucGKqAgxTbGcuUHJvdG9jb2xiBnByb3Rv",
+            "Mw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Slg.Protocol.WorldMessageId), typeof(global::Slg.Protocol.WorldResult), typeof(global::Slg.Protocol.TroopType), typeof(global::Slg.Protocol.BattlefieldTerrain), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.MarchOrder), global::Slg.Protocol.MarchOrder.Parser, new[]{ "CommandId", "TargetTileId", "Troops", "RoundBattle", "ReinforceBattleId", "ContinuousBattle", "RetreatBattleId", "TroopType" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldRequest), global::Slg.Protocol.WorldRequest.Parser, new[]{ "KnownInstance", "KnownRevision", "Order", "KnownBattleId", "KnownReportId", "KnownTileRevision", "Rematch" }, new[]{ "KnownBattleId", "KnownReportId", "KnownTileRevision" }, null, null, null),
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Slg.Protocol.WorldMessageId), typeof(global::Slg.Protocol.WorldResult), typeof(global::Slg.Protocol.EconomyAction), typeof(global::Slg.Protocol.TroopType), typeof(global::Slg.Protocol.BattlefieldTerrain), }, null, new pbr::GeneratedClrTypeInfo[] {
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.MarchOrder), global::Slg.Protocol.MarchOrder.Parser, new[]{ "CommandId", "TargetTileId", "Troops", "RoundBattle", "ReinforceBattleId", "ContinuousBattle", "RetreatBattleId", "TroopType", "EconomyAction" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldRequest), global::Slg.Protocol.WorldRequest.Parser, new[]{ "KnownInstance", "KnownRevision", "Order", "KnownBattleId", "KnownReportId", "KnownTileRevision", "Rematch", "Room", "Alliance", "ListRooms", "LeaveSeat" }, new[]{ "KnownBattleId", "KnownReportId", "KnownTileRevision" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldRoom), global::Slg.Protocol.WorldRoom.Parser, new[]{ "Id", "Capacity", "Unavailable" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldPlayer), global::Slg.Protocol.WorldPlayer.Parser, new[]{ "Id", "Account", "Alliance" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldEconomy), global::Slg.Protocol.WorldEconomy.Parser, new[]{ "Grain", "Income", "RecruitCost", "RecruitTroops", "FarmCost" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldCommand), global::Slg.Protocol.WorldCommand.Parser, new[]{ "Account", "Request" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldTile), global::Slg.Protocol.WorldTile.Parser, new[]{ "Id", "Q", "R", "Owner", "Home", "Garrison", "GarrisonType", "Terrain" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldTile), global::Slg.Protocol.WorldTile.Parser, new[]{ "Id", "Q", "R", "Owner", "Home", "Garrison", "GarrisonType", "Terrain", "Farm" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldMarch), global::Slg.Protocol.WorldMarch.Parser, new[]{ "Player", "SourceTileId", "TargetTileId", "ArrivesAtMs", "Troops", "Hostile", "ReinforceBattleId", "TroopType" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldBattle), global::Slg.Protocol.WorldBattle.Parser, new[]{ "BattleId", "TargetTileId", "Attacker", "Defender", "Round", "Rounds", "RoundEndsAtMs", "AttackerTroops", "DefenderTroops", "AttackerWaiting", "DefenderWaiting", "Continuous", "AttackerType", "DefenderType", "Terrain", "LastAttackerLosses", "LastDefenderLosses", "RuleVersion" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldBattleReport), global::Slg.Protocol.WorldBattleReport.Parser, new[]{ "BattleId", "TargetTileId", "Attacker", "Defender", "AttackerTroops", "DefenderTroops", "AttackerSurvivors", "DefenderSurvivors", "Captured", "RuleVersion", "Seed", "Rounds", "AttackerReinforcements", "DefenderReinforcements", "RetreatedPlayer", "ReportId", "AttackerType", "DefenderType", "Terrain", "Exchanges" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldMatch), global::Slg.Protocol.WorldMatch.Parser, new[]{ "Number", "ObjectiveTileId", "HoldSeconds", "Holder", "HoldEndsAtMs", "Winner", "ReadyPlayers", "BothPlayersPresent", "Id" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldSnapshot), global::Slg.Protocol.WorldSnapshot.Parser, new[]{ "Instance", "Revision", "YourPlayer", "Tiles", "Marches", "AvailableTroops", "TroopCapacity", "LastBattle", "Battles", "TileRevision", "Match", "YourSeat" }, new[]{ "TileRevision" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldReply), global::Slg.Protocol.WorldReply.Parser, new[]{ "Result", "ServerTimeMs", "Snapshot", "AvailableTroops", "BattleReports" }, new[]{ "AvailableTroops" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldBattle), global::Slg.Protocol.WorldBattle.Parser, new[]{ "BattleId", "TargetTileId", "Attacker", "Defender", "Round", "Rounds", "RoundEndsAtMs", "AttackerTroops", "DefenderTroops", "AttackerWaiting", "DefenderWaiting", "Continuous", "AttackerType", "DefenderType", "Terrain", "LastAttackerLosses", "LastDefenderLosses", "RuleVersion", "Allies" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldBattleReport), global::Slg.Protocol.WorldBattleReport.Parser, new[]{ "BattleId", "TargetTileId", "Attacker", "Defender", "AttackerTroops", "DefenderTroops", "AttackerSurvivors", "DefenderSurvivors", "Captured", "RuleVersion", "Seed", "Rounds", "AttackerReinforcements", "DefenderReinforcements", "RetreatedPlayer", "ReportId", "AttackerType", "DefenderType", "Terrain", "Exchanges", "Allies" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldMatch), global::Slg.Protocol.WorldMatch.Parser, new[]{ "Number", "ObjectiveTileId", "HoldSeconds", "Holder", "HoldEndsAtMs", "Winner", "ReadyPlayers", "BothPlayersPresent", "Id", "WinningAlliance" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldSnapshot), global::Slg.Protocol.WorldSnapshot.Parser, new[]{ "Instance", "Revision", "YourPlayer", "Tiles", "Marches", "AvailableTroops", "TroopCapacity", "LastBattle", "Battles", "TileRevision", "Match", "YourSeat", "Room", "Players", "YourAlliance" }, new[]{ "TileRevision" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldReply), global::Slg.Protocol.WorldReply.Parser, new[]{ "Result", "ServerTimeMs", "Snapshot", "AvailableTroops", "BattleReports", "Economy", "Rooms", "ActiveRoom", "LeftRoom" }, new[]{ "AvailableTroops" }, null, null, null)
           }));
     }
     #endregion
@@ -148,6 +174,20 @@ namespace Slg.Protocol {
     [pbr::OriginalName("WORLD_RESULT_BATTLE_CAPACITY")] BattleCapacity = 10,
     [pbr::OriginalName("WORLD_RESULT_BATTLE_CLOSED")] BattleClosed = 11,
     [pbr::OriginalName("WORLD_RESULT_MATCH_FINISHED")] MatchFinished = 12,
+    [pbr::OriginalName("WORLD_RESULT_ROOM_NOT_FOUND")] RoomNotFound = 13,
+    [pbr::OriginalName("WORLD_RESULT_ALLIANCE_FULL")] AllianceFull = 14,
+    [pbr::OriginalName("WORLD_RESULT_INSUFFICIENT_GRAIN")] InsufficientGrain = 15,
+    [pbr::OriginalName("WORLD_RESULT_BARRACKS_FULL")] BarracksFull = 16,
+    [pbr::OriginalName("WORLD_RESULT_LEAVE_BLOCKED")] LeaveBlocked = 17,
+    [pbr::OriginalName("WORLD_RESULT_ROOM_OCCUPIED_ELSEWHERE")] RoomOccupiedElsewhere = 18,
+    [pbr::OriginalName("WORLD_RESULT_ROOM_UNAVAILABLE")] RoomUnavailable = 19,
+    [pbr::OriginalName("WORLD_RESULT_SEAT_LOST")] SeatLost = 20,
+  }
+
+  public enum EconomyAction {
+    [pbr::OriginalName("ECONOMY_ACTION_UNSPECIFIED")] Unspecified = 0,
+    [pbr::OriginalName("ECONOMY_ACTION_RECRUIT")] Recruit = 1,
+    [pbr::OriginalName("ECONOMY_ACTION_BUILD_FARM")] BuildFarm = 2,
   }
 
   public enum TroopType {
@@ -213,6 +253,7 @@ namespace Slg.Protocol {
       continuousBattle_ = other.continuousBattle_;
       retreatBattleId_ = other.retreatBattleId_;
       troopType_ = other.troopType_;
+      economyAction_ = other.economyAction_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -333,6 +374,21 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "economy_action" field.</summary>
+    public const int EconomyActionFieldNumber = 9;
+    private global::Slg.Protocol.EconomyAction economyAction_ = global::Slg.Protocol.EconomyAction.Unspecified;
+    /// <summary>
+    /// 经营指令沿用指令 ID。征兵指向自己的主城，农田建于己方非主城地块。
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Slg.Protocol.EconomyAction EconomyAction {
+      get { return economyAction_; }
+      set {
+        economyAction_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -356,6 +412,7 @@ namespace Slg.Protocol {
       if (ContinuousBattle != other.ContinuousBattle) return false;
       if (RetreatBattleId != other.RetreatBattleId) return false;
       if (TroopType != other.TroopType) return false;
+      if (EconomyAction != other.EconomyAction) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -371,6 +428,7 @@ namespace Slg.Protocol {
       if (ContinuousBattle != false) hash ^= ContinuousBattle.GetHashCode();
       if (RetreatBattleId != 0UL) hash ^= RetreatBattleId.GetHashCode();
       if (TroopType != global::Slg.Protocol.TroopType.Unspecified) hash ^= TroopType.GetHashCode();
+      if (EconomyAction != global::Slg.Protocol.EconomyAction.Unspecified) hash ^= EconomyAction.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -421,6 +479,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(64);
         output.WriteEnum((int) TroopType);
       }
+      if (EconomyAction != global::Slg.Protocol.EconomyAction.Unspecified) {
+        output.WriteRawTag(72);
+        output.WriteEnum((int) EconomyAction);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -463,6 +525,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(64);
         output.WriteEnum((int) TroopType);
       }
+      if (EconomyAction != global::Slg.Protocol.EconomyAction.Unspecified) {
+        output.WriteRawTag(72);
+        output.WriteEnum((int) EconomyAction);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -496,6 +562,9 @@ namespace Slg.Protocol {
       }
       if (TroopType != global::Slg.Protocol.TroopType.Unspecified) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) TroopType);
+      }
+      if (EconomyAction != global::Slg.Protocol.EconomyAction.Unspecified) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) EconomyAction);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -532,6 +601,9 @@ namespace Slg.Protocol {
       }
       if (other.TroopType != global::Slg.Protocol.TroopType.Unspecified) {
         TroopType = other.TroopType;
+      }
+      if (other.EconomyAction != global::Slg.Protocol.EconomyAction.Unspecified) {
+        EconomyAction = other.EconomyAction;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -582,6 +654,10 @@ namespace Slg.Protocol {
           }
           case 64: {
             TroopType = (global::Slg.Protocol.TroopType) input.ReadEnum();
+            break;
+          }
+          case 72: {
+            EconomyAction = (global::Slg.Protocol.EconomyAction) input.ReadEnum();
             break;
           }
         }
@@ -635,6 +711,10 @@ namespace Slg.Protocol {
             TroopType = (global::Slg.Protocol.TroopType) input.ReadEnum();
             break;
           }
+          case 72: {
+            EconomyAction = (global::Slg.Protocol.EconomyAction) input.ReadEnum();
+            break;
+          }
         }
       }
     }
@@ -643,7 +723,7 @@ namespace Slg.Protocol {
   }
 
   /// <summary>
-  /// 不携带行军指令时只读取世界状态。
+  /// 首次入房省略 known_instance，已有席位的轮询携带当前实例。
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class WorldRequest : pb::IMessage<WorldRequest>
@@ -689,6 +769,10 @@ namespace Slg.Protocol {
       knownReportId_ = other.knownReportId_;
       knownTileRevision_ = other.knownTileRevision_;
       rematch_ = other.rematch_;
+      room_ = other.room_;
+      alliance_ = other.alliance_;
+      listRooms_ = other.listRooms_;
+      leaveSeat_ = other.leaveSeat_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -839,6 +923,57 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "room" field.</summary>
+    public const int RoomFieldNumber = 8;
+    private string room_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Room {
+      get { return room_; }
+      set {
+        room_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "alliance" field.</summary>
+    public const int AllianceFieldNumber = 9;
+    private uint alliance_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint Alliance {
+      get { return alliance_; }
+      set {
+        alliance_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "list_rooms" field.</summary>
+    public const int ListRoomsFieldNumber = 10;
+    private bool listRooms_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool ListRooms {
+      get { return listRooms_; }
+      set {
+        listRooms_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "leave_seat" field.</summary>
+    public const int LeaveSeatFieldNumber = 11;
+    private ulong leaveSeat_;
+    /// <summary>
+    /// 主动离房只释放指定席位，连接断开仍遵循离线宽限期。
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong LeaveSeat {
+      get { return leaveSeat_; }
+      set {
+        leaveSeat_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -861,6 +996,10 @@ namespace Slg.Protocol {
       if (KnownReportId != other.KnownReportId) return false;
       if (KnownTileRevision != other.KnownTileRevision) return false;
       if (Rematch != other.Rematch) return false;
+      if (Room != other.Room) return false;
+      if (Alliance != other.Alliance) return false;
+      if (ListRooms != other.ListRooms) return false;
+      if (LeaveSeat != other.LeaveSeat) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -875,6 +1014,10 @@ namespace Slg.Protocol {
       if (HasKnownReportId) hash ^= KnownReportId.GetHashCode();
       if (HasKnownTileRevision) hash ^= KnownTileRevision.GetHashCode();
       if (Rematch != false) hash ^= Rematch.GetHashCode();
+      if (Room.Length != 0) hash ^= Room.GetHashCode();
+      if (Alliance != 0) hash ^= Alliance.GetHashCode();
+      if (ListRooms != false) hash ^= ListRooms.GetHashCode();
+      if (LeaveSeat != 0UL) hash ^= LeaveSeat.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -921,6 +1064,22 @@ namespace Slg.Protocol {
         output.WriteRawTag(56);
         output.WriteBool(Rematch);
       }
+      if (Room.Length != 0) {
+        output.WriteRawTag(66);
+        output.WriteString(Room);
+      }
+      if (Alliance != 0) {
+        output.WriteRawTag(72);
+        output.WriteUInt32(Alliance);
+      }
+      if (ListRooms != false) {
+        output.WriteRawTag(80);
+        output.WriteBool(ListRooms);
+      }
+      if (LeaveSeat != 0UL) {
+        output.WriteRawTag(88);
+        output.WriteUInt64(LeaveSeat);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -959,6 +1118,22 @@ namespace Slg.Protocol {
         output.WriteRawTag(56);
         output.WriteBool(Rematch);
       }
+      if (Room.Length != 0) {
+        output.WriteRawTag(66);
+        output.WriteString(Room);
+      }
+      if (Alliance != 0) {
+        output.WriteRawTag(72);
+        output.WriteUInt32(Alliance);
+      }
+      if (ListRooms != false) {
+        output.WriteRawTag(80);
+        output.WriteBool(ListRooms);
+      }
+      if (LeaveSeat != 0UL) {
+        output.WriteRawTag(88);
+        output.WriteUInt64(LeaveSeat);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -989,6 +1164,18 @@ namespace Slg.Protocol {
       }
       if (Rematch != false) {
         size += 1 + 1;
+      }
+      if (Room.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Room);
+      }
+      if (Alliance != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Alliance);
+      }
+      if (ListRooms != false) {
+        size += 1 + 1;
+      }
+      if (LeaveSeat != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(LeaveSeat);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1025,6 +1212,18 @@ namespace Slg.Protocol {
       }
       if (other.Rematch != false) {
         Rematch = other.Rematch;
+      }
+      if (other.Room.Length != 0) {
+        Room = other.Room;
+      }
+      if (other.Alliance != 0) {
+        Alliance = other.Alliance;
+      }
+      if (other.ListRooms != false) {
+        ListRooms = other.ListRooms;
+      }
+      if (other.LeaveSeat != 0UL) {
+        LeaveSeat = other.LeaveSeat;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1074,6 +1273,22 @@ namespace Slg.Protocol {
           }
           case 56: {
             Rematch = input.ReadBool();
+            break;
+          }
+          case 66: {
+            Room = input.ReadString();
+            break;
+          }
+          case 72: {
+            Alliance = input.ReadUInt32();
+            break;
+          }
+          case 80: {
+            ListRooms = input.ReadBool();
+            break;
+          }
+          case 88: {
+            LeaveSeat = input.ReadUInt64();
             break;
           }
         }
@@ -1126,6 +1341,912 @@ namespace Slg.Protocol {
             Rematch = input.ReadBool();
             break;
           }
+          case 66: {
+            Room = input.ReadString();
+            break;
+          }
+          case 72: {
+            Alliance = input.ReadUInt32();
+            break;
+          }
+          case 80: {
+            ListRooms = input.ReadBool();
+            break;
+          }
+          case 88: {
+            LeaveSeat = input.ReadUInt64();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class WorldRoom : pb::IMessage<WorldRoom>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<WorldRoom> _parser = new pb::MessageParser<WorldRoom>(() => new WorldRoom());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<WorldRoom> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[2]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldRoom() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldRoom(WorldRoom other) : this() {
+      id_ = other.id_;
+      capacity_ = other.capacity_;
+      unavailable_ = other.unavailable_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldRoom Clone() {
+      return new WorldRoom(this);
+    }
+
+    /// <summary>Field number for the "id" field.</summary>
+    public const int IdFieldNumber = 1;
+    private string id_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Id {
+      get { return id_; }
+      set {
+        id_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "capacity" field.</summary>
+    public const int CapacityFieldNumber = 2;
+    private uint capacity_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint Capacity {
+      get { return capacity_; }
+      set {
+        capacity_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "unavailable" field.</summary>
+    public const int UnavailableFieldNumber = 3;
+    private bool unavailable_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Unavailable {
+      get { return unavailable_; }
+      set {
+        unavailable_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as WorldRoom);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(WorldRoom other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Id != other.Id) return false;
+      if (Capacity != other.Capacity) return false;
+      if (Unavailable != other.Unavailable) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Id.Length != 0) hash ^= Id.GetHashCode();
+      if (Capacity != 0) hash ^= Capacity.GetHashCode();
+      if (Unavailable != false) hash ^= Unavailable.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Id.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Id);
+      }
+      if (Capacity != 0) {
+        output.WriteRawTag(16);
+        output.WriteUInt32(Capacity);
+      }
+      if (Unavailable != false) {
+        output.WriteRawTag(24);
+        output.WriteBool(Unavailable);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Id.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Id);
+      }
+      if (Capacity != 0) {
+        output.WriteRawTag(16);
+        output.WriteUInt32(Capacity);
+      }
+      if (Unavailable != false) {
+        output.WriteRawTag(24);
+        output.WriteBool(Unavailable);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Id.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Id);
+      }
+      if (Capacity != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Capacity);
+      }
+      if (Unavailable != false) {
+        size += 1 + 1;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(WorldRoom other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Id.Length != 0) {
+        Id = other.Id;
+      }
+      if (other.Capacity != 0) {
+        Capacity = other.Capacity;
+      }
+      if (other.Unavailable != false) {
+        Unavailable = other.Unavailable;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            Id = input.ReadString();
+            break;
+          }
+          case 16: {
+            Capacity = input.ReadUInt32();
+            break;
+          }
+          case 24: {
+            Unavailable = input.ReadBool();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            Id = input.ReadString();
+            break;
+          }
+          case 16: {
+            Capacity = input.ReadUInt32();
+            break;
+          }
+          case 24: {
+            Unavailable = input.ReadBool();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class WorldPlayer : pb::IMessage<WorldPlayer>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<WorldPlayer> _parser = new pb::MessageParser<WorldPlayer>(() => new WorldPlayer());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<WorldPlayer> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[3]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldPlayer() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldPlayer(WorldPlayer other) : this() {
+      id_ = other.id_;
+      account_ = other.account_;
+      alliance_ = other.alliance_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldPlayer Clone() {
+      return new WorldPlayer(this);
+    }
+
+    /// <summary>Field number for the "id" field.</summary>
+    public const int IdFieldNumber = 1;
+    private uint id_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint Id {
+      get { return id_; }
+      set {
+        id_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "account" field.</summary>
+    public const int AccountFieldNumber = 2;
+    private string account_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Account {
+      get { return account_; }
+      set {
+        account_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "alliance" field.</summary>
+    public const int AllianceFieldNumber = 3;
+    private uint alliance_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint Alliance {
+      get { return alliance_; }
+      set {
+        alliance_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as WorldPlayer);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(WorldPlayer other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Id != other.Id) return false;
+      if (Account != other.Account) return false;
+      if (Alliance != other.Alliance) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Id != 0) hash ^= Id.GetHashCode();
+      if (Account.Length != 0) hash ^= Account.GetHashCode();
+      if (Alliance != 0) hash ^= Alliance.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Id != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(Id);
+      }
+      if (Account.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(Account);
+      }
+      if (Alliance != 0) {
+        output.WriteRawTag(24);
+        output.WriteUInt32(Alliance);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Id != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(Id);
+      }
+      if (Account.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(Account);
+      }
+      if (Alliance != 0) {
+        output.WriteRawTag(24);
+        output.WriteUInt32(Alliance);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Id != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Id);
+      }
+      if (Account.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Account);
+      }
+      if (Alliance != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Alliance);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(WorldPlayer other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Id != 0) {
+        Id = other.Id;
+      }
+      if (other.Account.Length != 0) {
+        Account = other.Account;
+      }
+      if (other.Alliance != 0) {
+        Alliance = other.Alliance;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Id = input.ReadUInt32();
+            break;
+          }
+          case 18: {
+            Account = input.ReadString();
+            break;
+          }
+          case 24: {
+            Alliance = input.ReadUInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Id = input.ReadUInt32();
+            break;
+          }
+          case 18: {
+            Account = input.ReadString();
+            break;
+          }
+          case 24: {
+            Alliance = input.ReadUInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class WorldEconomy : pb::IMessage<WorldEconomy>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<WorldEconomy> _parser = new pb::MessageParser<WorldEconomy>(() => new WorldEconomy());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<WorldEconomy> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[4]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldEconomy() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldEconomy(WorldEconomy other) : this() {
+      grain_ = other.grain_;
+      income_ = other.income_;
+      recruitCost_ = other.recruitCost_;
+      recruitTroops_ = other.recruitTroops_;
+      farmCost_ = other.farmCost_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldEconomy Clone() {
+      return new WorldEconomy(this);
+    }
+
+    /// <summary>Field number for the "grain" field.</summary>
+    public const int GrainFieldNumber = 1;
+    private uint grain_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint Grain {
+      get { return grain_; }
+      set {
+        grain_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "income" field.</summary>
+    public const int IncomeFieldNumber = 2;
+    private uint income_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint Income {
+      get { return income_; }
+      set {
+        income_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "recruit_cost" field.</summary>
+    public const int RecruitCostFieldNumber = 3;
+    private uint recruitCost_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint RecruitCost {
+      get { return recruitCost_; }
+      set {
+        recruitCost_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "recruit_troops" field.</summary>
+    public const int RecruitTroopsFieldNumber = 4;
+    private uint recruitTroops_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint RecruitTroops {
+      get { return recruitTroops_; }
+      set {
+        recruitTroops_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "farm_cost" field.</summary>
+    public const int FarmCostFieldNumber = 5;
+    private uint farmCost_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint FarmCost {
+      get { return farmCost_; }
+      set {
+        farmCost_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as WorldEconomy);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(WorldEconomy other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Grain != other.Grain) return false;
+      if (Income != other.Income) return false;
+      if (RecruitCost != other.RecruitCost) return false;
+      if (RecruitTroops != other.RecruitTroops) return false;
+      if (FarmCost != other.FarmCost) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Grain != 0) hash ^= Grain.GetHashCode();
+      if (Income != 0) hash ^= Income.GetHashCode();
+      if (RecruitCost != 0) hash ^= RecruitCost.GetHashCode();
+      if (RecruitTroops != 0) hash ^= RecruitTroops.GetHashCode();
+      if (FarmCost != 0) hash ^= FarmCost.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Grain != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(Grain);
+      }
+      if (Income != 0) {
+        output.WriteRawTag(16);
+        output.WriteUInt32(Income);
+      }
+      if (RecruitCost != 0) {
+        output.WriteRawTag(24);
+        output.WriteUInt32(RecruitCost);
+      }
+      if (RecruitTroops != 0) {
+        output.WriteRawTag(32);
+        output.WriteUInt32(RecruitTroops);
+      }
+      if (FarmCost != 0) {
+        output.WriteRawTag(40);
+        output.WriteUInt32(FarmCost);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Grain != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(Grain);
+      }
+      if (Income != 0) {
+        output.WriteRawTag(16);
+        output.WriteUInt32(Income);
+      }
+      if (RecruitCost != 0) {
+        output.WriteRawTag(24);
+        output.WriteUInt32(RecruitCost);
+      }
+      if (RecruitTroops != 0) {
+        output.WriteRawTag(32);
+        output.WriteUInt32(RecruitTroops);
+      }
+      if (FarmCost != 0) {
+        output.WriteRawTag(40);
+        output.WriteUInt32(FarmCost);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Grain != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Grain);
+      }
+      if (Income != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Income);
+      }
+      if (RecruitCost != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RecruitCost);
+      }
+      if (RecruitTroops != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RecruitTroops);
+      }
+      if (FarmCost != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(FarmCost);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(WorldEconomy other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Grain != 0) {
+        Grain = other.Grain;
+      }
+      if (other.Income != 0) {
+        Income = other.Income;
+      }
+      if (other.RecruitCost != 0) {
+        RecruitCost = other.RecruitCost;
+      }
+      if (other.RecruitTroops != 0) {
+        RecruitTroops = other.RecruitTroops;
+      }
+      if (other.FarmCost != 0) {
+        FarmCost = other.FarmCost;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Grain = input.ReadUInt32();
+            break;
+          }
+          case 16: {
+            Income = input.ReadUInt32();
+            break;
+          }
+          case 24: {
+            RecruitCost = input.ReadUInt32();
+            break;
+          }
+          case 32: {
+            RecruitTroops = input.ReadUInt32();
+            break;
+          }
+          case 40: {
+            FarmCost = input.ReadUInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Grain = input.ReadUInt32();
+            break;
+          }
+          case 16: {
+            Income = input.ReadUInt32();
+            break;
+          }
+          case 24: {
+            RecruitCost = input.ReadUInt32();
+            break;
+          }
+          case 32: {
+            RecruitTroops = input.ReadUInt32();
+            break;
+          }
+          case 40: {
+            FarmCost = input.ReadUInt32();
+            break;
+          }
         }
       }
     }
@@ -1151,7 +2272,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[2]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[5]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1395,7 +2516,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[3]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[6]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1423,6 +2544,7 @@ namespace Slg.Protocol {
       garrison_ = other.garrison_;
       garrisonType_ = other.garrisonType_;
       terrain_ = other.terrain_;
+      farm_ = other.farm_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1528,6 +2650,18 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "farm" field.</summary>
+    public const int FarmFieldNumber = 9;
+    private bool farm_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Farm {
+      get { return farm_; }
+      set {
+        farm_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1551,6 +2685,7 @@ namespace Slg.Protocol {
       if (Garrison != other.Garrison) return false;
       if (GarrisonType != other.GarrisonType) return false;
       if (Terrain != other.Terrain) return false;
+      if (Farm != other.Farm) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1566,6 +2701,7 @@ namespace Slg.Protocol {
       if (Garrison != 0) hash ^= Garrison.GetHashCode();
       if (GarrisonType != global::Slg.Protocol.TroopType.Unspecified) hash ^= GarrisonType.GetHashCode();
       if (Terrain != global::Slg.Protocol.BattlefieldTerrain.Plains) hash ^= Terrain.GetHashCode();
+      if (Farm != false) hash ^= Farm.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1616,6 +2752,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(64);
         output.WriteEnum((int) Terrain);
       }
+      if (Farm != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(Farm);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1658,6 +2798,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(64);
         output.WriteEnum((int) Terrain);
       }
+      if (Farm != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(Farm);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1691,6 +2835,9 @@ namespace Slg.Protocol {
       }
       if (Terrain != global::Slg.Protocol.BattlefieldTerrain.Plains) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Terrain);
+      }
+      if (Farm != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1727,6 +2874,9 @@ namespace Slg.Protocol {
       }
       if (other.Terrain != global::Slg.Protocol.BattlefieldTerrain.Plains) {
         Terrain = other.Terrain;
+      }
+      if (other.Farm != false) {
+        Farm = other.Farm;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1777,6 +2927,10 @@ namespace Slg.Protocol {
           }
           case 64: {
             Terrain = (global::Slg.Protocol.BattlefieldTerrain) input.ReadEnum();
+            break;
+          }
+          case 72: {
+            Farm = input.ReadBool();
             break;
           }
         }
@@ -1830,6 +2984,10 @@ namespace Slg.Protocol {
             Terrain = (global::Slg.Protocol.BattlefieldTerrain) input.ReadEnum();
             break;
           }
+          case 72: {
+            Farm = input.ReadBool();
+            break;
+          }
         }
       }
     }
@@ -1852,7 +3010,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[4]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2309,7 +3467,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[5]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2347,6 +3505,7 @@ namespace Slg.Protocol {
       lastAttackerLosses_ = other.lastAttackerLosses_;
       lastDefenderLosses_ = other.lastDefenderLosses_;
       ruleVersion_ = other.ruleVersion_;
+      allies_ = other.allies_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2572,6 +3731,17 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "allies" field.</summary>
+    public const int AlliesFieldNumber = 19;
+    private static readonly pb::FieldCodec<uint> _repeated_allies_codec
+        = pb::FieldCodec.ForUInt32(154);
+    private readonly pbc::RepeatedField<uint> allies_ = new pbc::RepeatedField<uint>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<uint> Allies {
+      get { return allies_; }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2605,6 +3775,7 @@ namespace Slg.Protocol {
       if (LastAttackerLosses != other.LastAttackerLosses) return false;
       if (LastDefenderLosses != other.LastDefenderLosses) return false;
       if (RuleVersion != other.RuleVersion) return false;
+      if(!allies_.Equals(other.allies_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2630,6 +3801,7 @@ namespace Slg.Protocol {
       if (LastAttackerLosses != 0) hash ^= LastAttackerLosses.GetHashCode();
       if (LastDefenderLosses != 0) hash ^= LastDefenderLosses.GetHashCode();
       if (RuleVersion != 0) hash ^= RuleVersion.GetHashCode();
+      hash ^= allies_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2720,6 +3892,7 @@ namespace Slg.Protocol {
         output.WriteRawTag(144, 1);
         output.WriteUInt32(RuleVersion);
       }
+      allies_.WriteTo(output, _repeated_allies_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2802,6 +3975,7 @@ namespace Slg.Protocol {
         output.WriteRawTag(144, 1);
         output.WriteUInt32(RuleVersion);
       }
+      allies_.WriteTo(ref output, _repeated_allies_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2866,6 +4040,7 @@ namespace Slg.Protocol {
       if (RuleVersion != 0) {
         size += 2 + pb::CodedOutputStream.ComputeUInt32Size(RuleVersion);
       }
+      size += allies_.CalculateSize(_repeated_allies_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -2932,6 +4107,7 @@ namespace Slg.Protocol {
       if (other.RuleVersion != 0) {
         RuleVersion = other.RuleVersion;
       }
+      allies_.Add(other.allies_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -3021,6 +4197,11 @@ namespace Slg.Protocol {
           }
           case 144: {
             RuleVersion = input.ReadUInt32();
+            break;
+          }
+          case 154:
+          case 152: {
+            allies_.AddEntriesFrom(input, _repeated_allies_codec);
             break;
           }
         }
@@ -3114,6 +4295,11 @@ namespace Slg.Protocol {
             RuleVersion = input.ReadUInt32();
             break;
           }
+          case 154:
+          case 152: {
+            allies_.AddEntriesFrom(ref input, _repeated_allies_codec);
+            break;
+          }
         }
       }
     }
@@ -3136,7 +4322,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[6]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3176,6 +4362,7 @@ namespace Slg.Protocol {
       defenderType_ = other.defenderType_;
       terrain_ = other.terrain_;
       exchanges_ = other.exchanges_;
+      allies_ = other.allies_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -3425,6 +4612,17 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "allies" field.</summary>
+    public const int AlliesFieldNumber = 21;
+    private static readonly pb::FieldCodec<uint> _repeated_allies_codec
+        = pb::FieldCodec.ForUInt32(170);
+    private readonly pbc::RepeatedField<uint> allies_ = new pbc::RepeatedField<uint>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<uint> Allies {
+      get { return allies_; }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -3460,6 +4658,7 @@ namespace Slg.Protocol {
       if (DefenderType != other.DefenderType) return false;
       if (Terrain != other.Terrain) return false;
       if (Exchanges != other.Exchanges) return false;
+      if(!allies_.Equals(other.allies_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -3487,6 +4686,7 @@ namespace Slg.Protocol {
       if (DefenderType != global::Slg.Protocol.TroopType.Unspecified) hash ^= DefenderType.GetHashCode();
       if (Terrain != global::Slg.Protocol.BattlefieldTerrain.Plains) hash ^= Terrain.GetHashCode();
       if (Exchanges != 0) hash ^= Exchanges.GetHashCode();
+      hash ^= allies_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -3585,6 +4785,7 @@ namespace Slg.Protocol {
         output.WriteRawTag(160, 1);
         output.WriteUInt32(Exchanges);
       }
+      allies_.WriteTo(output, _repeated_allies_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3675,6 +4876,7 @@ namespace Slg.Protocol {
         output.WriteRawTag(160, 1);
         output.WriteUInt32(Exchanges);
       }
+      allies_.WriteTo(ref output, _repeated_allies_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3745,6 +4947,7 @@ namespace Slg.Protocol {
       if (Exchanges != 0) {
         size += 2 + pb::CodedOutputStream.ComputeUInt32Size(Exchanges);
       }
+      size += allies_.CalculateSize(_repeated_allies_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -3817,6 +5020,7 @@ namespace Slg.Protocol {
       if (other.Exchanges != 0) {
         Exchanges = other.Exchanges;
       }
+      allies_.Add(other.allies_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -3914,6 +5118,11 @@ namespace Slg.Protocol {
           }
           case 160: {
             Exchanges = input.ReadUInt32();
+            break;
+          }
+          case 170:
+          case 168: {
+            allies_.AddEntriesFrom(input, _repeated_allies_codec);
             break;
           }
         }
@@ -4015,6 +5224,11 @@ namespace Slg.Protocol {
             Exchanges = input.ReadUInt32();
             break;
           }
+          case 170:
+          case 168: {
+            allies_.AddEntriesFrom(ref input, _repeated_allies_codec);
+            break;
+          }
         }
       }
     }
@@ -4037,7 +5251,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[7]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4066,6 +5280,7 @@ namespace Slg.Protocol {
       readyPlayers_ = other.readyPlayers_.Clone();
       bothPlayersPresent_ = other.bothPlayersPresent_;
       id_ = other.id_;
+      winningAlliance_ = other.winningAlliance_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4185,6 +5400,18 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "winning_alliance" field.</summary>
+    public const int WinningAllianceFieldNumber = 10;
+    private uint winningAlliance_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint WinningAlliance {
+      get { return winningAlliance_; }
+      set {
+        winningAlliance_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4209,6 +5436,7 @@ namespace Slg.Protocol {
       if(!readyPlayers_.Equals(other.readyPlayers_)) return false;
       if (BothPlayersPresent != other.BothPlayersPresent) return false;
       if (Id != other.Id) return false;
+      if (WinningAlliance != other.WinningAlliance) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4225,6 +5453,7 @@ namespace Slg.Protocol {
       hash ^= readyPlayers_.GetHashCode();
       if (BothPlayersPresent != false) hash ^= BothPlayersPresent.GetHashCode();
       if (Id.Length != 0) hash ^= Id.GetHashCode();
+      if (WinningAlliance != 0) hash ^= WinningAlliance.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4276,6 +5505,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(74);
         output.WriteString(Id);
       }
+      if (WinningAlliance != 0) {
+        output.WriteRawTag(80);
+        output.WriteUInt32(WinningAlliance);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4319,6 +5552,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(74);
         output.WriteString(Id);
       }
+      if (WinningAlliance != 0) {
+        output.WriteRawTag(80);
+        output.WriteUInt32(WinningAlliance);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4353,6 +5590,9 @@ namespace Slg.Protocol {
       }
       if (Id.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Id);
+      }
+      if (WinningAlliance != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WinningAlliance);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4390,6 +5630,9 @@ namespace Slg.Protocol {
       }
       if (other.Id.Length != 0) {
         Id = other.Id;
+      }
+      if (other.WinningAlliance != 0) {
+        WinningAlliance = other.WinningAlliance;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4445,6 +5688,10 @@ namespace Slg.Protocol {
           }
           case 74: {
             Id = input.ReadString();
+            break;
+          }
+          case 80: {
+            WinningAlliance = input.ReadUInt32();
             break;
           }
         }
@@ -4503,6 +5750,10 @@ namespace Slg.Protocol {
             Id = input.ReadString();
             break;
           }
+          case 80: {
+            WinningAlliance = input.ReadUInt32();
+            break;
+          }
         }
       }
     }
@@ -4526,7 +5777,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[8]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4559,6 +5810,9 @@ namespace Slg.Protocol {
       tileRevision_ = other.tileRevision_;
       match_ = other.match_ != null ? other.match_.Clone() : null;
       yourSeat_ = other.yourSeat_;
+      room_ = other.room_;
+      players_ = other.players_.Clone();
+      yourAlliance_ = other.yourAlliance_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4730,6 +5984,41 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "room" field.</summary>
+    public const int RoomFieldNumber = 13;
+    private string room_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Room {
+      get { return room_; }
+      set {
+        room_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "players" field.</summary>
+    public const int PlayersFieldNumber = 14;
+    private static readonly pb::FieldCodec<global::Slg.Protocol.WorldPlayer> _repeated_players_codec
+        = pb::FieldCodec.ForMessage(114, global::Slg.Protocol.WorldPlayer.Parser);
+    private readonly pbc::RepeatedField<global::Slg.Protocol.WorldPlayer> players_ = new pbc::RepeatedField<global::Slg.Protocol.WorldPlayer>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Slg.Protocol.WorldPlayer> Players {
+      get { return players_; }
+    }
+
+    /// <summary>Field number for the "your_alliance" field.</summary>
+    public const int YourAllianceFieldNumber = 15;
+    private uint yourAlliance_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint YourAlliance {
+      get { return yourAlliance_; }
+      set {
+        yourAlliance_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4757,6 +6046,9 @@ namespace Slg.Protocol {
       if (TileRevision != other.TileRevision) return false;
       if (!object.Equals(Match, other.Match)) return false;
       if (YourSeat != other.YourSeat) return false;
+      if (Room != other.Room) return false;
+      if(!players_.Equals(other.players_)) return false;
+      if (YourAlliance != other.YourAlliance) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4776,6 +6068,9 @@ namespace Slg.Protocol {
       if (HasTileRevision) hash ^= TileRevision.GetHashCode();
       if (match_ != null) hash ^= Match.GetHashCode();
       if (YourSeat != 0UL) hash ^= YourSeat.GetHashCode();
+      if (Room.Length != 0) hash ^= Room.GetHashCode();
+      hash ^= players_.GetHashCode();
+      if (YourAlliance != 0) hash ^= YourAlliance.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4833,6 +6128,15 @@ namespace Slg.Protocol {
         output.WriteRawTag(96);
         output.WriteUInt64(YourSeat);
       }
+      if (Room.Length != 0) {
+        output.WriteRawTag(106);
+        output.WriteString(Room);
+      }
+      players_.WriteTo(output, _repeated_players_codec);
+      if (YourAlliance != 0) {
+        output.WriteRawTag(120);
+        output.WriteUInt32(YourAlliance);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4882,6 +6186,15 @@ namespace Slg.Protocol {
         output.WriteRawTag(96);
         output.WriteUInt64(YourSeat);
       }
+      if (Room.Length != 0) {
+        output.WriteRawTag(106);
+        output.WriteString(Room);
+      }
+      players_.WriteTo(ref output, _repeated_players_codec);
+      if (YourAlliance != 0) {
+        output.WriteRawTag(120);
+        output.WriteUInt32(YourAlliance);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4921,6 +6234,13 @@ namespace Slg.Protocol {
       }
       if (YourSeat != 0UL) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(YourSeat);
+      }
+      if (Room.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Room);
+      }
+      size += players_.CalculateSize(_repeated_players_codec);
+      if (YourAlliance != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(YourAlliance);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4969,6 +6289,13 @@ namespace Slg.Protocol {
       }
       if (other.YourSeat != 0UL) {
         YourSeat = other.YourSeat;
+      }
+      if (other.Room.Length != 0) {
+        Room = other.Room;
+      }
+      players_.Add(other.players_);
+      if (other.YourAlliance != 0) {
+        YourAlliance = other.YourAlliance;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -5041,6 +6368,18 @@ namespace Slg.Protocol {
           }
           case 96: {
             YourSeat = input.ReadUInt64();
+            break;
+          }
+          case 106: {
+            Room = input.ReadString();
+            break;
+          }
+          case 114: {
+            players_.AddEntriesFrom(input, _repeated_players_codec);
+            break;
+          }
+          case 120: {
+            YourAlliance = input.ReadUInt32();
             break;
           }
         }
@@ -5116,6 +6455,18 @@ namespace Slg.Protocol {
             YourSeat = input.ReadUInt64();
             break;
           }
+          case 106: {
+            Room = input.ReadString();
+            break;
+          }
+          case 114: {
+            players_.AddEntriesFrom(ref input, _repeated_players_codec);
+            break;
+          }
+          case 120: {
+            YourAlliance = input.ReadUInt32();
+            break;
+          }
         }
       }
     }
@@ -5139,7 +6490,7 @@ namespace Slg.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[9]; }
+      get { return global::Slg.Protocol.WorldReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5165,6 +6516,10 @@ namespace Slg.Protocol {
       snapshot_ = other.snapshot_ != null ? other.snapshot_.Clone() : null;
       availableTroops_ = other.availableTroops_;
       battleReports_ = other.battleReports_.Clone();
+      economy_ = other.economy_ != null ? other.economy_.Clone() : null;
+      rooms_ = other.rooms_.Clone();
+      activeRoom_ = other.activeRoom_;
+      leftRoom_ = other.leftRoom_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -5254,6 +6609,53 @@ namespace Slg.Protocol {
       get { return battleReports_; }
     }
 
+    /// <summary>Field number for the "economy" field.</summary>
+    public const int EconomyFieldNumber = 6;
+    private global::Slg.Protocol.WorldEconomy economy_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Slg.Protocol.WorldEconomy Economy {
+      get { return economy_; }
+      set {
+        economy_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "rooms" field.</summary>
+    public const int RoomsFieldNumber = 7;
+    private static readonly pb::FieldCodec<global::Slg.Protocol.WorldRoom> _repeated_rooms_codec
+        = pb::FieldCodec.ForMessage(58, global::Slg.Protocol.WorldRoom.Parser);
+    private readonly pbc::RepeatedField<global::Slg.Protocol.WorldRoom> rooms_ = new pbc::RepeatedField<global::Slg.Protocol.WorldRoom>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Slg.Protocol.WorldRoom> Rooms {
+      get { return rooms_; }
+    }
+
+    /// <summary>Field number for the "active_room" field.</summary>
+    public const int ActiveRoomFieldNumber = 8;
+    private string activeRoom_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ActiveRoom {
+      get { return activeRoom_; }
+      set {
+        activeRoom_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "left_room" field.</summary>
+    public const int LeftRoomFieldNumber = 9;
+    private bool leftRoom_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool LeftRoom {
+      get { return leftRoom_; }
+      set {
+        leftRoom_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -5274,6 +6676,10 @@ namespace Slg.Protocol {
       if (!object.Equals(Snapshot, other.Snapshot)) return false;
       if (AvailableTroops != other.AvailableTroops) return false;
       if(!battleReports_.Equals(other.battleReports_)) return false;
+      if (!object.Equals(Economy, other.Economy)) return false;
+      if(!rooms_.Equals(other.rooms_)) return false;
+      if (ActiveRoom != other.ActiveRoom) return false;
+      if (LeftRoom != other.LeftRoom) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -5286,6 +6692,10 @@ namespace Slg.Protocol {
       if (snapshot_ != null) hash ^= Snapshot.GetHashCode();
       if (HasAvailableTroops) hash ^= AvailableTroops.GetHashCode();
       hash ^= battleReports_.GetHashCode();
+      if (economy_ != null) hash ^= Economy.GetHashCode();
+      hash ^= rooms_.GetHashCode();
+      if (ActiveRoom.Length != 0) hash ^= ActiveRoom.GetHashCode();
+      if (LeftRoom != false) hash ^= LeftRoom.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -5321,6 +6731,19 @@ namespace Slg.Protocol {
         output.WriteUInt32(AvailableTroops);
       }
       battleReports_.WriteTo(output, _repeated_battleReports_codec);
+      if (economy_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Economy);
+      }
+      rooms_.WriteTo(output, _repeated_rooms_codec);
+      if (ActiveRoom.Length != 0) {
+        output.WriteRawTag(66);
+        output.WriteString(ActiveRoom);
+      }
+      if (LeftRoom != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(LeftRoom);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -5348,6 +6771,19 @@ namespace Slg.Protocol {
         output.WriteUInt32(AvailableTroops);
       }
       battleReports_.WriteTo(ref output, _repeated_battleReports_codec);
+      if (economy_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Economy);
+      }
+      rooms_.WriteTo(ref output, _repeated_rooms_codec);
+      if (ActiveRoom.Length != 0) {
+        output.WriteRawTag(66);
+        output.WriteString(ActiveRoom);
+      }
+      if (LeftRoom != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(LeftRoom);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -5371,6 +6807,16 @@ namespace Slg.Protocol {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(AvailableTroops);
       }
       size += battleReports_.CalculateSize(_repeated_battleReports_codec);
+      if (economy_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Economy);
+      }
+      size += rooms_.CalculateSize(_repeated_rooms_codec);
+      if (ActiveRoom.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ActiveRoom);
+      }
+      if (LeftRoom != false) {
+        size += 1 + 1;
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -5399,6 +6845,19 @@ namespace Slg.Protocol {
         AvailableTroops = other.AvailableTroops;
       }
       battleReports_.Add(other.battleReports_);
+      if (other.economy_ != null) {
+        if (economy_ == null) {
+          Economy = new global::Slg.Protocol.WorldEconomy();
+        }
+        Economy.MergeFrom(other.Economy);
+      }
+      rooms_.Add(other.rooms_);
+      if (other.ActiveRoom.Length != 0) {
+        ActiveRoom = other.ActiveRoom;
+      }
+      if (other.LeftRoom != false) {
+        LeftRoom = other.LeftRoom;
+      }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -5441,6 +6900,25 @@ namespace Slg.Protocol {
             battleReports_.AddEntriesFrom(input, _repeated_battleReports_codec);
             break;
           }
+          case 50: {
+            if (economy_ == null) {
+              Economy = new global::Slg.Protocol.WorldEconomy();
+            }
+            input.ReadMessage(Economy);
+            break;
+          }
+          case 58: {
+            rooms_.AddEntriesFrom(input, _repeated_rooms_codec);
+            break;
+          }
+          case 66: {
+            ActiveRoom = input.ReadString();
+            break;
+          }
+          case 72: {
+            LeftRoom = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -5481,6 +6959,25 @@ namespace Slg.Protocol {
           }
           case 42: {
             battleReports_.AddEntriesFrom(ref input, _repeated_battleReports_codec);
+            break;
+          }
+          case 50: {
+            if (economy_ == null) {
+              Economy = new global::Slg.Protocol.WorldEconomy();
+            }
+            input.ReadMessage(Economy);
+            break;
+          }
+          case 58: {
+            rooms_.AddEntriesFrom(ref input, _repeated_rooms_codec);
+            break;
+          }
+          case 66: {
+            ActiveRoom = input.ReadString();
+            break;
+          }
+          case 72: {
+            LeftRoom = input.ReadBool();
             break;
           }
         }

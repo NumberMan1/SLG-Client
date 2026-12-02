@@ -12,7 +12,7 @@ namespace Slg
         private static readonly uint[] MarchChoices = { 20, 40, 60 };
         private static readonly TroopType[] Formations = { TroopType.Spear, TroopType.Bow, TroopType.Cavalry };
         private static readonly Vector2Int[] Neighbors = { new(1, 0), new(1, -1), new(0, -1), new(-1, 0), new(-1, 1), new(0, 1) };
-        private static readonly string[] Tabs = { "地块", "军队", "战场", "战报" };
+        private static readonly string[] Tabs = { "地块", "军队", "战场", "战报", "联盟" };
         private static readonly Color Panel = new Color32(25, 33, 31, 255);
         private static readonly Color Inset = new Color32(15, 22, 22, 255);
         private static readonly Color Line = new Color32(58, 68, 61, 255);
@@ -20,11 +20,13 @@ namespace Slg
         private static readonly Color Muted = new Color32(174, 186, 172, 255);
         private static readonly Color Gold = new Color32(223, 190, 125, 255);
         private static readonly Color Friendly = new Color32(128, 224, 188, 255);
+        private static readonly Color Ally = new Color32(141, 197, 239, 255);
         private static readonly Color Enemy = new Color32(255, 153, 127, 255);
 
         private readonly Dictionary<uint, WorldTile> tiles = new();
         private readonly Dictionary<Vector2Int, WorldTile> tilesByPosition = new();
         private readonly Dictionary<uint, WorldBattle> battles = new();
+        private readonly Dictionary<uint, uint> alliances = new();
         private readonly Dictionary<uint, int> inbound = new();
         private readonly Dictionary<uint, WorldTile> sources = new();
         private readonly Dictionary<uint, (double Start, string Label)> notices = new();
@@ -54,7 +56,7 @@ namespace Slg
         private Tab tab;
         private Vector2 armyScroll;
 
-        private enum Tab { Tile, Army, Battle, Reports }
+        private enum Tab { Tile, Army, Battle, Reports, Alliance }
 
         internal WorldView(Font font, Texture2D terrainAtlas, Texture2D campaignMap, Texture2D battlefields, Texture2D battleUnits)
         {
@@ -115,12 +117,14 @@ namespace Slg
             world = snapshot;
             if (!sameTiles) UpdateTiles();
             battles.Clear();
+            alliances.Clear();
             activeBattles.Clear();
             inbound.Clear();
             sources.Clear();
             ownMarches.Clear();
             attacking = false;
             if (world == null) return;
+            foreach (var player in world.Players) alliances[player.Id] = player.Alliance;
             foreach (var battle in world.Battles)
             {
                 battles[battle.TargetTileId] = battle;
@@ -180,7 +184,8 @@ namespace Slg
             foreach (var tile in world.Tiles)
             {
                 if (tile.Home != 0) continue;
-                if (!battles.ContainsKey(tile.Id) && (tile.Owner == world.YourPlayer ||
+                bool fighting = battles.ContainsKey(tile.Id);
+                if (!fighting && (IsFriendly(tile.Owner) ||
                     (tile.Owner != 0 && inbound.ContainsKey(tile.Id)))) continue;
 
                 // 和游戏服一致，在相邻己方领地中选地块编号最小的出发点。
@@ -188,7 +193,8 @@ namespace Slg
                 WorldTile first = null;
                 foreach (var neighbor in Neighbors)
                 {
-                    if (tilesByPosition.TryGetValue(position + neighbor, out var source) && source.Owner == world.YourPlayer &&
+                    if (tilesByPosition.TryGetValue(position + neighbor, out var source) &&
+                        (source.Owner == world.YourPlayer || (fighting && IsFriendly(source.Owner))) &&
                         (first == null || source.Id < first.Id)) first = source;
                 }
                 if (first != null) sources.Add(tile.Id, first);
@@ -203,8 +209,9 @@ namespace Slg
                 sceneResult = report;
         }
 
-        internal (uint Target, uint Troops, ulong BattleId, bool Retreat, TroopType Type)? Draw(Rect bounds, bool compact, bool submitting, double serverNow,
-            IReadOnlyList<WorldBattleReport> reports, ref int reportIndex)
+        internal (uint Target, uint Troops, ulong BattleId, bool Retreat, TroopType Type, EconomyAction Action)? Draw(
+            Rect bounds, bool compact, bool submitting, double serverNow, IReadOnlyList<WorldBattleReport> reports,
+            ref int reportIndex, WorldEconomy economy)
         {
             const float gap = 14;
             const float sidebarWidth = 354;
@@ -217,8 +224,9 @@ namespace Slg
             else
                 DrawMap(map, serverNow);
             DrawFrame(sidebar);
-            float tabWidth = (sidebar.width - 20) / Tabs.Length;
-            for (int index = 0; index < Tabs.Length; index++)
+            int tabCount = world.YourAlliance == 0 ? Tabs.Length - 1 : Tabs.Length;
+            float tabWidth = (sidebar.width - 20) / tabCount;
+            for (int index = 0; index < tabCount; index++)
             {
                 var button = new Rect(sidebar.x + 10 + index * tabWidth, sidebar.y + 8, tabWidth, 38);
                 if (DrawButton(button, Tabs[index], tab == (Tab)index, true))
@@ -240,12 +248,14 @@ namespace Slg
                 case Tab.Battle when sceneResult != null: DrawBattleOutcome(content, reports, ref reportIndex); break;
                 case Tab.Battle: return DrawBattlefront(content, serverNow, submitting);
                 case Tab.Reports: DrawHistory(content, reports, ref reportIndex); break;
-                default: return DrawOrders(content, submitting);
+                case Tab.Alliance: DrawAlliance(content); break;
+                default: return DrawOrders(content, submitting, economy);
             }
             return null;
         }
 
-        private (uint Target, uint Troops, ulong BattleId, bool Retreat, TroopType Type)? DrawOrders(Rect area, bool submitting)
+        private (uint Target, uint Troops, ulong BattleId, bool Retreat, TroopType Type, EconomyAction Action)? DrawOrders(
+            Rect area, bool submitting, WorldEconomy economy)
         {
             if (!tiles.TryGetValue(selectedTile, out var target))
             {
@@ -256,7 +266,7 @@ namespace Slg
             float x = area.x, y = area.y, width = area.width;
             battles.TryGetValue(selectedTile, out var battle);
             GUI.Label(new Rect(x, y, width, 34), TileName(target), heading);
-            string owner = target.Owner == 0 ? "中立" : target.Owner == world.YourPlayer ? "己方领地" : "敌方领地";
+            string owner = target.Owner == 0 ? "中立" : target.Owner == world.YourPlayer ? "己方领地" : IsFriendly(target.Owner) ? "盟友领地" : "敌方领地";
             GUI.Label(new Rect(x, y + 37, width, 24), $"{owner} · {TerrainName(target.Terrain)} · 坐标 {target.Q}, {target.R}", muted);
             DrawTerrainBanner(new Rect(x, y + 69, width, 67), target.Terrain);
             string troops = target.Home != 0 ? "主城受保护" : target.Garrison == 0 ? "暂无驻军" :
@@ -269,9 +279,25 @@ namespace Slg
             {
                 Locate(battle.TargetTileId, Tab.Battle);
             }
-            if (battle == null && (target.Home != 0 || target.Owner == world.YourPlayer))
+            if (battle == null && (target.Home != 0 || IsFriendly(target.Owner)))
             {
-                if (target.Owner == world.YourPlayer) DrawNearbyTargets(area, target);
+                if (target.Owner != world.YourPlayer) return null;
+                DrawNearbyTargets(area, target);
+                if (economy == null) return null;
+                bool recruit = target.Home != 0;
+                uint cost = recruit ? economy.RecruitCost : economy.FarmCost;
+                string details = recruit ? "征兵补充预备兵力 · 主城每秒产 2 粮草" :
+                    target.Farm ? "已建农田 · 每秒产 3 粮草" : "普通领地每秒产 1 粮草，修建后每秒产 3 粮草。";
+                GUI.Label(new Rect(x, y + 276, width, 46), details, note);
+                bool space = world.AvailableTroops + economy.RecruitTroops <= world.TroopCapacity;
+                bool underThreat = inbound.ContainsKey(target.Id);
+                if ((!target.Farm || recruit) && DrawButton(new Rect(x, y + 323, width, 38),
+                    recruit ? $"征兵 {economy.RecruitTroops} · {cost} 粮草" : $"修建农田 · {cost} 粮草", true,
+                    !submitting && economy.Grain >= cost && (recruit ? space : !underThreat)))
+                    return (target.Id, 0, 0, false, TroopType.Unspecified, recruit ? EconomyAction.Recruit : EconomyAction.BuildFarm);
+                string blocked = recruit && !space ? "预备兵力已接近上限。" : underThreat && !recruit ? "有部队前往，暂不能建设。" :
+                    !target.Farm && economy.Grain < cost ? "粮草不足，领地会持续产出。" : "";
+                GUI.Label(new Rect(x, y + 365, width, 38), blocked, note);
                 return null;
             }
 
@@ -289,7 +315,7 @@ namespace Slg
             }
             else
             {
-                TroopType reinforcement = battle.Attacker == world.YourPlayer ? battle.AttackerType : battle.DefenderType;
+                TroopType reinforcement = IsFriendly(battle.Attacker) ? battle.AttackerType : battle.DefenderType;
                 GUI.Label(new Rect(x, y + 146, width, 24), "增援编成", body);
                 GUI.Label(new Rect(x, y + 177, width, 48), $"援军并入{TroopName(reinforcement)}部队，沿用该方军种。", note);
             }
@@ -305,7 +331,8 @@ namespace Slg
             string hint = DispatchBlockedReason(target, battle, submitting);
             string action = battle != null ? "派出援军" : target.Owner == 0 ? "出征占领" : "发起进攻";
             if (DrawButton(new Rect(x, y + 313, width, 38), action, true, hint.Length == 0))
-                return (target.Id, marchTroops, battle?.BattleId ?? 0, false, battle == null ? marchType : TroopType.Unspecified);
+                return (target.Id, marchTroops, battle?.BattleId ?? 0, false,
+                    battle == null ? marchType : TroopType.Unspecified, EconomyAction.Unspecified);
             if (hint.Length == 0)
             {
                 hint = battle != null ? (battle.Continuous ? "援军抵达后加入交战。" : "援军于下一回合参战。") :
@@ -326,7 +353,7 @@ namespace Slg
             {
                 if (!tilesByPosition.TryGetValue(position + neighbor, out var target) || !sources.ContainsKey(target.Id)) continue;
                 bool inBattle = battles.TryGetValue(target.Id, out var battle);
-                if (inBattle && !Participating(battle)) continue;
+                if (inBattle && !CanSupport(battle)) continue;
                 var button = new Rect(area.x + index % 3 * (buttonWidth + 6), y + 34 + index / 3 * 43, buttonWidth, 37);
                 if (DrawButton(button, TileName(target), false, true))
                     SelectTile(target.Id, inBattle ? Tab.Battle : Tab.Tile);
@@ -341,7 +368,7 @@ namespace Slg
             if (submitting) return "等待指令确认。";
             if (battle != null)
             {
-                if (!Participating(battle)) return "只有交战双方可以增援。";
+                if (!CanSupport(battle)) return "只能向己方或盟友增援。";
                 if (!battle.Continuous && battle.Round >= battle.Rounds) return "决胜回合已开始。";
             }
             else
@@ -349,9 +376,9 @@ namespace Slg
                 if (target.Owner != 0 && inbound.ContainsKey(target.Id)) return "已有部队前往该地块。";
                 if (attacking) return "当前进攻尚未结算。";
             }
-            if (!sources.ContainsKey(target.Id)) return "请选择与己方领地相邻的地块。";
+            if (!sources.ContainsKey(target.Id)) return battle != null ? "需要己方或盟友的相邻领地。" : "请选择与己方领地相邻的地块。";
             if (ownMarches.Count > 0) return "请等待当前行军结束。";
-            if (marchTroops > world.AvailableTroops) return "预备兵力不足，请等待补充。";
+            if (marchTroops > world.AvailableTroops) return world.YourAlliance == 0 ? "预备兵力不足，请等待补充。" : "预备兵力不足，请在主城征兵。";
             return "";
         }
 
@@ -364,7 +391,8 @@ namespace Slg
             DrawStat(new Rect(x + statWidth + 6, y + 43, statWidth, 69), "各地驻军", garrisonTroops.ToString());
             DrawStat(new Rect(x + (statWidth + 6) * 2, y + 43, statWidth, 69), "己方领地", ownedTiles.ToString());
             string reserves = world.AvailableTroops < world.TroopCapacity ? "正在补充预备兵力" : "预备兵力已充足";
-            GUI.Label(new Rect(x, y + 121, width, 24), $"{reserves} · 补兵上限 {world.TroopCapacity}", muted);
+            string ceiling = world.YourAlliance == 0 ? "补兵上限" : "征兵上限";
+            GUI.Label(new Rect(x, y + 121, width, 24), $"{reserves} · {ceiling} {world.TroopCapacity}", muted);
 
             // 每个可定位条目对应快照中的行军、参战部队或实际驻军。
             int participating = 0;
@@ -427,7 +455,7 @@ namespace Slg
                 Locate(tile, destination);
         }
 
-        private (uint Target, uint Troops, ulong BattleId, bool Retreat, TroopType Type)? DrawBattlefront(
+        private (uint Target, uint Troops, ulong BattleId, bool Retreat, TroopType Type, EconomyAction Action)? DrawBattlefront(
             Rect area, double serverNow, bool submitting)
         {
             float x = area.x, y = area.y, width = area.width;
@@ -463,8 +491,9 @@ namespace Slg
             GUI.Label(new Rect(x + 10, y + 94, width - 20, 24), TerrainName(battle.Terrain), body);
             GUI.Label(new Rect(x + 10, y + 121, width - 20, 23), BattleEffect(battle), muted);
             string phase = battle.Continuous ? $"第 {battle.Round} 次交锋" : $"第 {battle.Round} / {battle.Rounds} 回合";
+            string support = battle.Allies.Count == 0 ? "" : $" · 盟友 {battle.Allies.Count}";
             GUI.Label(new Rect(x, y + 160, width, 24),
-                $"{phase} · {Countdown(battle.RoundEndsAtMs, serverNow, "等待结算")}", muted);
+                $"{phase} · {Countdown(battle.RoundEndsAtMs, serverNow, "等待结算")}{support}", muted);
 
             uint largest = Math.Max(1u, Math.Max(battle.AttackerTroops, battle.DefenderTroops));
             float flankWidth = (width - 28) * 0.5f;
@@ -484,14 +513,14 @@ namespace Slg
                 ToggleBattleMap(battle.TargetTileId);
             bool participant = Participating(battle);
             if (DrawButton(new Rect(x + buttonWidth + 8, y + 310, buttonWidth, 37), "增援", true,
-                participant && tiles.ContainsKey(battle.TargetTileId)))
+                CanSupport(battle) && tiles.ContainsKey(battle.TargetTileId)))
                 Locate(battle.TargetTileId, Tab.Tile);
             if (!battle.Continuous || !participant) return null;
 
             bool defending = battle.Defender == world.YourPlayer;
             GUI.Label(new Rect(x, y + 355, width - 120, 41), defending ? "守方撤出后，攻方接管据点。" : "撤出后，幸存部队返回预备兵力。", note);
             if (DrawButton(new Rect(area.xMax - 109, y + 355, 109, 37), "撤出战斗", false, !submitting))
-                return (battle.TargetTileId, 0, battle.BattleId, true, TroopType.Unspecified);
+                return (battle.TargetTileId, 0, battle.BattleId, true, TroopType.Unspecified, EconomyAction.Unspecified);
             return null;
         }
 
@@ -524,7 +553,7 @@ namespace Slg
         private void DrawBattleSide(Rect area, string role, uint player, TroopType type, uint troops, uint waiting, uint largest)
         {
             Color color = TeamColor(player);
-            string team = player == world.YourPlayer ? "己方" : "敌方";
+            string team = player == world.YourPlayer ? "己方" : IsFriendly(player) ? "盟友" : "敌方";
             Fill(area, Inset);
             GUI.Label(new Rect(area.x + 8, area.y + 5, area.width - 16, 23), $"{role} · {team}", body);
             DrawFormation(new Vector2(area.x + 18, area.y + 39), type, 0.9f, color);
@@ -561,6 +590,7 @@ namespace Slg
             else if (report.Exchanges > 0) survivors += $"\n{TerrainName(report.Terrain)} · 交锋 {report.Exchanges} 次";
             if (report.AttackerReinforcements != 0 || report.DefenderReinforcements != 0)
                 survivors += $"\n增援 攻 {report.AttackerReinforcements} / 守 {report.DefenderReinforcements}";
+            if (report.Allies.Count > 0) survivors += $"\n参战盟友 · 玩家 {string.Join("、", report.Allies)}";
             GUI.Label(new Rect(x, y + 169, width, 72), survivors, note);
             if (DrawButton(new Rect(x, y + 248, 68, 38), "上一份", false, index > 0)) index--;
             if (DrawButton(new Rect(x + 74, y + 248, 68, 38), "下一份", false, index < reports.Count - 1)) index++;
@@ -594,11 +624,47 @@ namespace Slg
 
         private bool Participating(WorldBattle battle) => battle.Attacker == world.YourPlayer || battle.Defender == world.YourPlayer;
 
+        private bool CanSupport(WorldBattle battle) => IsFriendly(battle.Attacker) || IsFriendly(battle.Defender);
+
+        internal bool IsFriendly(uint player) => player == world.YourPlayer ||
+            (player != 0 && world.YourAlliance != 0 && alliances.GetValueOrDefault(player) == world.YourAlliance);
+
+        internal static string AllianceName(uint side) => side == 1 ? "青松盟" : "赤岭盟";
+
+        private void DrawAlliance(Rect area)
+        {
+            float y = area.y;
+            GUI.Label(new Rect(area.x, y, area.width, 34), "联盟成员", heading);
+            y += 48;
+            for (uint side = 1; side <= 2; side++)
+            {
+                GUI.Label(new Rect(area.x, y, area.width, 25), AllianceName(side), body);
+                y += 29;
+                bool occupied = false;
+                foreach (var player in world.Players)
+                {
+                    if (player.Alliance != side) continue;
+                    occupied = true;
+                    Fill(new Rect(area.x, y, area.width, 33), Inset);
+                    string role = player.Id == world.YourPlayer ? " · 你" : "";
+                    GUI.Label(new Rect(area.x + 10, y + 5, area.width - 20, 25), $"玩家 {player.Id} · {player.Account}{role}", body);
+                    y += 39;
+                }
+                if (!occupied)
+                {
+                    GUI.Label(new Rect(area.x + 10, y, area.width - 20, 25), "暂无成员", muted);
+                    y += 30;
+                }
+                y += 14;
+            }
+            GUI.Label(new Rect(area.x, y + 8, area.width, 75), "盟友可从相邻友方领地增援。援军并入参战一方，由主将指挥撤退。", note);
+        }
+
         private string SiteName(uint id) => tiles.TryGetValue(id, out var tile) ? TileName(tile) : $"据点 {id}";
 
         private static string TileName(WorldTile tile)
         {
-            if (tile.Home != 0) return tile.Home == 1 ? "西境城" : "东境城";
+            if (tile.Home != 0) return tile.Home switch { 1 => "西境城", 2 => "东境城", 3 => "北垒", _ => "南垒" };
             if (tile.Id == 10) return "白石渡";
             return tile.Terrain switch
             {
@@ -669,7 +735,7 @@ namespace Slg
             Fill(area, WithAlpha(Inset, 0.56f));
         }
 
-        private Color TeamColor(uint player) => player == 0 ? Muted : player == world.YourPlayer ? Friendly : Enemy;
+        private Color TeamColor(uint player) => player == 0 ? Muted : player == world.YourPlayer ? Friendly : IsFriendly(player) ? Ally : Enemy;
 
         private static string Countdown(long endsAt, double serverNow, string finished)
         {

@@ -28,6 +28,11 @@ namespace Slg
         private bool registering;
         private GatewayConnection connection;
         private WorldSnapshot world;
+        private WorldEconomy economy;
+        private readonly List<WorldRoom> rooms = new();
+        private string room;
+        private uint alliance;
+        private int roomSelection;
         private WorldView worldView;
         private int loginPreviewLayers;
         private const int BattleReportLimit = 8;
@@ -35,6 +40,7 @@ namespace Slg
         private int battleReportIndex;
         private (MarchOrder Order, string Instance)? pendingMarch;
         private string pendingRematch;
+        private ulong leavingSeat;
         private bool requestSent;
         private string sessionGateway;
         private string sessionAccount;
@@ -159,9 +165,7 @@ namespace Slg
                 }
                 if (sessionGateway != endpoint || sessionAccount != opened.Session.Account)
                 {
-                    ClearPending();
-                    ClearReports();
-                    SetWorld(null);
+                    ResetRoomSelection();
                 }
                 sessionGateway = endpoint;
                 sessionAccount = opened.Session.Account;
@@ -189,6 +193,8 @@ namespace Slg
             bool waitingForSeat = false;
             string lastAttempt = null;
             string lastRematch = null;
+            ulong lastLeavingSeat = 0;
+            int lastRoomSelection = -1;
             try
             {
                 while (this && ReferenceEquals(connection, opened))
@@ -196,12 +202,17 @@ namespace Slg
                     // 重连后沿用待确认指令的原实例，即使当前地图实例已经变化也能查询回执。
                     var order = pendingMarch?.Order;
                     var rematch = pendingRematch;
+                    ulong leave = leavingSeat;
                     var knownInstance = rematch ?? pendingMarch?.Instance ?? world?.Instance ?? "";
-                    if (Time.realtimeSinceStartupAsDouble >= nextSnapshotAt || (order != null && order.CommandId != lastAttempt) ||
-                        (rematch != null && rematch != lastRematch))
+                    int selection = roomSelection;
+                    if (selection != lastRoomSelection || Time.realtimeSinceStartupAsDouble >= nextSnapshotAt ||
+                        (order != null && order.CommandId != lastAttempt) ||
+                        (rematch != null && rematch != lastRematch) || (leave != 0 && leave != lastLeavingSeat))
                     {
+                        lastRoomSelection = selection;
                         lastAttempt = order?.CommandId;
                         lastRematch = rematch;
+                        lastLeavingSeat = leave;
                         if (order != null || rematch != null) requestSent = true;
                         var reply = await opened.UpdateWorldAsync(new WorldRequest
                         {
@@ -211,11 +222,64 @@ namespace Slg
                             KnownBattleId = battleReports.Count == 0 ? 0 : battleReports[^1].BattleId,
                             KnownReportId = battleReports.Count == 0 ? 0 : ReportCursor(battleReports[^1]),
                             Order = order,
-                            Rematch = rematch != null
+                            Rematch = rematch != null,
+                            Room = room ?? "",
+                            Alliance = alliance,
+                            ListRooms = room == null,
+                            LeaveSeat = leave
                         });
                         if (!this || !ReferenceEquals(connection, opened)) return;
+                        if (selection != roomSelection) continue;
+                        if (room == null)
+                        {
+                            ApplyLobbyReply(reply);
+                            waitingForSeat = false;
+                            nextSnapshotAt = Time.realtimeSinceStartupAsDouble + 3;
+                            continue;
+                        }
+                        if (reply.Result == WorldResult.RoomOccupiedElsewhere && reply.ActiveRoom.Length != 0)
+                        {
+                            ResetRoomSelection();
+                            EnterRoom(reply.ActiveRoom, 0);
+                            status = "原房间保留着你的席位，正在返回…";
+                            continue;
+                        }
+                        if (reply.Result is WorldResult.AllianceFull or WorldResult.RoomNotFound or WorldResult.RoomUnavailable or WorldResult.SeatLost)
+                        {
+                            ResetRoomSelection();
+                            recovering = false;
+                            reconnectDeadline = 0;
+                            failed = true;
+                            status = reply.Result switch
+                            {
+                                WorldResult.AllianceFull => "该联盟已满，请选择另一方或换房。",
+                                WorldResult.SeatLost => "原席位已释放，请重新选择房间。",
+                                WorldResult.RoomUnavailable when reply.ActiveRoom.Length != 0 => "原房间暂不可用，席位仍保留。",
+                                _ => "该房间暂不可用，请选择其他房间。"
+                            };
+                            continue;
+                        }
+                        if (leave != 0 && reply.Result != WorldResult.Unavailable)
+                        {
+                            if (reply.Result == WorldResult.Ok && reply.LeftRoom)
+                            {
+                                ResetRoomSelection();
+                                recovering = false;
+                                failed = false;
+                                reconnectDeadline = 0;
+                                status = "已返回大厅";
+                                continue;
+                            }
+                            leavingSeat = 0;
+                            ApplyWorldReply(reply, null, false);
+                            failed = true;
+                            status = reply.Result == WorldResult.LeaveBlocked ? "还有行军或交战，请结束后再离房。" :
+                                reply.Result == WorldResult.WorldChanged ? "席位已更新，请重新选择离房。" : "未收到有效的离房确认。";
+                            nextSnapshotAt = Time.realtimeSinceStartupAsDouble + 0.5;
+                            continue;
+                        }
                         ApplyWorldReply(reply, order, rematch != null);
-                        if (reply.Result == WorldResult.Full) waitingForSeat = true;
+                        if (reply.Result == WorldResult.Full || (reply.Result == WorldResult.MatchFinished && reply.Snapshot == null)) waitingForSeat = true;
                         else if (reply.Snapshot != null) waitingForSeat = false;
                         // 满员时错开复查时刻，间隔保持在网关的 15 秒读超时内。
                         double delay = waitingForSeat ? UnityEngine.Random.Range(5f, 8f) : 0.5;
@@ -229,6 +293,46 @@ namespace Slg
             {
                 if (this && ReferenceEquals(connection, opened)) await RecoverWorld(opened);
             }
+        }
+
+        private void ApplyLobbyReply(WorldReply reply)
+        {
+            if (reply.Result == WorldResult.Unavailable)
+            {
+                failed = true;
+                status = "暂时无法读取房间，正在重试…";
+                return;
+            }
+            rooms.Clear();
+            rooms.AddRange(reply.Rooms);
+            if (recovering)
+            {
+                recovering = false;
+                failed = false;
+                reconnectDeadline = 0;
+                status = "已连接";
+            }
+        }
+
+        private void ResetRoomSelection()
+        {
+            room = null;
+            alliance = 0;
+            roomSelection++;
+            leavingSeat = 0;
+            economy = null;
+            ClearPending();
+            ClearReports();
+            SetWorld(null);
+        }
+
+        private void EnterRoom(string selected, uint side)
+        {
+            room = selected;
+            alliance = side;
+            roomSelection++;
+            status = "正在进入房间…";
+            failed = false;
         }
 
         private async Task RecoverWorld(GatewayConnection closed)
@@ -290,8 +394,10 @@ namespace Slg
                 serverTimeMs = reply.ServerTimeMs;
                 serverTimeReceivedAt = Time.realtimeSinceStartupAsDouble;
             }
+            economy = reply.Economy;
             // 回执和地图实例独立判断。新快照也可以随旧指令的成功回执一起返回。
             var snapshot = reply.Snapshot;
+            bool entered = world == null && snapshot != null;
             bool changed = reply.Result == WorldResult.WorldChanged;
             bool sameWorld = world != null && (snapshot == null || world.Instance == snapshot.Instance);
             bool sameMatch = world != null && (snapshot == null || WorldView.IsSameMatch(world, snapshot));
@@ -338,7 +444,7 @@ namespace Slg
                 status = failed ? "再战确认未成功，请重试。" : "已确认再战";
                 return;
             }
-            if (order != null || restored || failed || world == null)
+            if (order != null || restored || entered || failed || world == null)
             {
                 failed = reply.Result != WorldResult.Ok;
                 status = reply.Result switch
@@ -346,6 +452,9 @@ namespace Slg
                     WorldResult.Ok when seatChanged => "原席位已释放，已重新进入地图。",
                     WorldResult.Ok when restored && order == null => newReports ? "连接已恢复，已有新战报。" : "连接已恢复",
                     WorldResult.Ok when restored => "连接已恢复，指令已确认。",
+                    WorldResult.Ok when order?.EconomyAction == EconomyAction.Recruit => "已征兵，预备兵力增加。",
+                    WorldResult.Ok when order?.EconomyAction == EconomyAction.BuildFarm => "农田已建成，领地产出增加。",
+                    WorldResult.Ok when entered => "已进入房间",
                     WorldResult.Ok => order == null ? "已连接" : order.RetreatBattleId != 0 ? "部队已撤出战斗" :
                         order.ReinforceBattleId != 0 ? "已派出援军" : "已派出行军",
                     WorldResult.Full => "世界已满，正在等待名额…",
@@ -356,7 +465,10 @@ namespace Slg
                     WorldResult.ReinforcementClosed => "这场战斗已停止接收援军。",
                     WorldResult.BattleCapacity => "该方参战兵力已达上限。",
                     WorldResult.BattleClosed => "这场战斗已结束。",
+                    WorldResult.MatchFinished when world == null => "房间正在结算，等待下一局…",
                     WorldResult.MatchFinished => "本局已结束。",
+                    WorldResult.InsufficientGrain => "粮草不足，请等待领地产出。",
+                    WorldResult.BarracksFull => "预备兵力无法再容纳这批新兵。",
                     _ => "行军指令被拒绝。"
                 };
             }
@@ -445,9 +557,44 @@ namespace Slg
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
 
             if (inWorld) DrawWorld(width, height, compact);
+            else if (connection != null && room == null) DrawLobby(width, height);
             else DrawLogin(width, height);
             GUI.matrix = original;
         }
+
+        private void DrawLobby(float width, float height)
+        {
+            Fill(new Rect(0, 0, width, height), Background);
+            float left = (width - 760) / 2;
+            float y = (height - 604) / 2;
+            GUI.Label(new Rect(left, y, 570, 50), "边境房间", worldTitle);
+            GUI.Label(new Rect(left, y + 52, 560, 27), $"账号 {connection.Session.Account}", label);
+            if (DrawButton(new Rect(left + 626, y + 12, 134, 38), "断开连接")) { Disconnect(); return; }
+            for (int index = 0; index < rooms.Count; index++)
+            {
+                var entry = rooms[index];
+                float top = y + 93 + index * 79;
+                bool team = entry.Capacity > 2;
+                Fill(new Rect(left, top, 760, 69), new Color32(25, 33, 31, 255));
+                string title = RoomName(entry.Id);
+                GUI.Label(new Rect(left + 16, top + 8, 380, 24), title, label);
+                GUI.Label(new Rect(left + 16, top + 34, 380, 26), team ? "2 对 2 · 土地经营与盟友增援" : "1 对 1 · 白石渡争夺", message);
+                if (entry.Unavailable)
+                {
+                    GUI.Label(new Rect(left + 602, top + 22, 142, 35), "房间暂不可用", label);
+                }
+                else if (team)
+                {
+                    if (DrawButton(new Rect(left + 442, top + 14, 142, 41), "加入青松盟")) { EnterRoom(entry.Id, 1); return; }
+                    if (DrawButton(new Rect(left + 602, top + 14, 142, 41), "加入赤岭盟")) { EnterRoom(entry.Id, 2); return; }
+                }
+                else if (DrawButton(new Rect(left + 602, top + 14, 142, 41), "进入房间")) { EnterRoom(entry.Id, 0); return; }
+            }
+            message.normal.textColor = failed ? new Color(1f, 0.61f, 0.52f) : Muted;
+            GUI.Label(new Rect(left, y + 505, 760, 35), status, message);
+        }
+
+        private static string RoomName(string id) => id == "frontier" ? "边境对决" : $"联盟房 {id.Substring(id.LastIndexOf('-') + 1)}";
 
         private void DrawLogin(float width, float height)
         {
@@ -470,7 +617,8 @@ namespace Slg
                 GUI.Label(new Rect(x, y + 283, 400, 32), recovering ? "正在恢复对局…" : "身份认证成功", body);
                 GUI.Label(new Rect(x, y + 343, 410, 26), $"账号     {connection.Session.Account}", sessionLabel);
                 GUI.Label(new Rect(x, y + 386, 410, 26), $"会话编号     {connection.Session.SessionId}", label);
-                if (DrawButton(new Rect(x, y + 518, 410, 48), "断开连接"))
+                if (DrawButton(new Rect(x, y + 518, 200, 48), "返回大厅")) ResetRoomSelection();
+                if (DrawButton(new Rect(x + 210, y + 518, 200, 48), "断开连接"))
                 {
                     Disconnect();
                 }
@@ -526,17 +674,33 @@ namespace Slg
             Fill(new Rect(0, 0, width, 3), Gold);
             Fill(new Rect(0, headerHeight - 1, width, 1), new Color32(58, 68, 61, 255));
             GUI.Label(new Rect(20, 15, 88, 50), "边境", worldTitle);
-            GUI.Label(new Rect(112, 17, 120, 22), $"玩家 {world.YourPlayer}", eyebrow);
-            GUI.Label(new Rect(112, 39, 250, 24),
-                $"预备兵力 {world.AvailableTroops} · 补兵上限 {world.TroopCapacity}", label);
+            string affiliation = world.YourAlliance == 0 ? "" : $" · {WorldView.AllianceName(world.YourAlliance)} · {RoomName(world.Room)}";
+            GUI.Label(new Rect(112, 17, 254, 22), $"玩家 {world.YourPlayer}{affiliation}", eyebrow);
+            var reservesArea = compact ? new Rect(20, 59, width - 40, 24) : new Rect(112, 39, 270, 24);
+            GUI.Label(reservesArea, economy == null ?
+                $"预备兵力 {world.AvailableTroops} · 补兵上限 {world.TroopCapacity}" :
+                $"预备兵 {world.AvailableTroops}/{world.TroopCapacity} · 粮草 {economy.Grain}（+{economy.Income}/秒）", label);
             message.normal.textColor = failed ? new Color(1f, 0.61f, 0.52f) : Muted;
-            var statusArea = compact ? new Rect(20, 72, width - 40, 28) : new Rect(384, 25, width - 530, 40);
+            var statusArea = compact ? new Rect(20, 81, width - 40, 24) : new Rect(384, 25, width - 640, 40);
             GUI.Label(statusArea, status, message);
             var disconnect = new Rect(width - 126, 19, 106, 36);
             Fill(disconnect, new Color32(58, 68, 61, 255));
             if (GUI.Button(disconnect, "断开连接", secondaryButton))
             {
                 Disconnect();
+                return;
+            }
+            var lobby = new Rect(width - 238, 19, 104, 36);
+            bool wasEnabled = GUI.enabled;
+            GUI.enabled = wasEnabled && world.YourSeat != 0 && !recovering && leavingSeat == 0 && !pendingMarch.HasValue && pendingRematch == null;
+            Fill(lobby, new Color32(58, 68, 61, 255));
+            bool leave = GUI.Button(lobby, "返回大厅", secondaryButton);
+            GUI.enabled = wasEnabled;
+            if (leave)
+            {
+                leavingSeat = world.YourSeat;
+                status = "正在离开房间…";
+                failed = false;
                 return;
             }
 
@@ -551,19 +715,22 @@ namespace Slg
                     return;
                 }
             }
-            var dispatch = worldView.Draw(bounds, compact, recovering || pendingMarch.HasValue, now, battleReports, ref battleReportIndex);
+            var dispatch = worldView.Draw(bounds, compact, recovering || leavingSeat != 0 || pendingMarch.HasValue, now,
+                battleReports, ref battleReportIndex, economy);
             if (dispatch is { } chosen)
             {
                 var order = new MarchOrder
                 {
                     CommandId = Guid.NewGuid().ToString("N"), TargetTileId = chosen.Target, Troops = chosen.Troops,
                     TroopType = chosen.Type,
-                    ContinuousBattle = chosen.BattleId == 0,
+                    ContinuousBattle = chosen.BattleId == 0 && chosen.Action == EconomyAction.Unspecified,
+                    EconomyAction = chosen.Action,
                     ReinforceBattleId = chosen.Retreat ? 0 : chosen.BattleId,
                     RetreatBattleId = chosen.Retreat ? chosen.BattleId : 0
                 };
                 pendingMarch = (order, world.Instance);
-                status = chosen.Retreat ? "正在提交撤退指令…" : "正在提交行军…";
+                status = chosen.Action != EconomyAction.Unspecified ? "正在提交经营指令…" :
+                    chosen.Retreat ? "正在提交撤退指令…" : "正在提交行军…";
                 failed = false;
             }
         }
@@ -582,13 +749,13 @@ namespace Slg
             }
             string detail = match.Winner != 0 ? "本局已结算" : !match.BothPlayersPresent ? "等待对手加入" : contested ? "交战中 · 计时中断" :
                 match.Holder == 0 ? "待占领" : remaining == 0 ? "等待结算" :
-                $"{(match.Holder == world.YourPlayer ? "我方" : "敌方")}还需坚守 {Math.Ceiling(remaining)} 秒";
+                $"{(worldView.IsFriendly(match.Holder) ? "我方" : "敌方")}还需坚守 {Math.Ceiling(remaining)} 秒";
             GUI.Label(new Rect(area.x + 230, area.y + 6, area.width - 230, 27), detail, label);
             var bar = new Rect(area.x, area.y + 36, area.width, 3);
             Fill(bar, new Color32(58, 68, 61, 255));
             if (match.Holder == 0 || match.HoldSeconds == 0) return;
             bar.width *= Mathf.Clamp01(1 - (float)(remaining / match.HoldSeconds));
-            Fill(bar, match.Holder == world.YourPlayer ? Gold : new Color32(255, 153, 127, 255));
+            Fill(bar, worldView.IsFriendly(match.Holder) ? Gold : new Color32(255, 153, 127, 255));
         }
 
         private void DrawMatchResult(Rect bounds, WorldMatch match)
@@ -597,16 +764,20 @@ namespace Slg
             var card = new Rect(bounds.center.x - 242, bounds.center.y - cardHeight / 2, 484, cardHeight);
             Fill(card, new Color32(25, 33, 31, 255));
             Fill(new Rect(card.x, card.y, card.width, 2), Gold);
-            bool won = world.YourPlayer == match.Winner;
+            bool won = match.WinningAlliance == 0 ? world.YourPlayer == match.Winner : world.YourAlliance == match.WinningAlliance;
             GUI.Label(new Rect(card.x, card.y + 16, card.width, 61), won ? "胜利" : "战败", matchTitle);
             GUI.Label(new Rect(card.x + 30, card.y + 83, card.width - 60, 27),
                 $"{(won ? "我方" : "敌方")}守住白石渡，赢得第 {match.Number} 局。", label);
             bool ready = match.ReadyPlayers.Contains(world.YourPlayer);
+            string readiness = world.YourAlliance != 0 ?
+                $"已确认 {match.ReadyPlayers.Count}/{world.Players.Count}，全员确认后开始。" :
+                !match.BothPlayersPresent ? "对手已离场，确认后开启新一局。" :
+                ready ? "已确认，等待对手再战。" : match.ReadyPlayers.Count > 0 ? "对手已确认再战。" : "双方确认后开启新一局。";
             GUI.Label(new Rect(card.x + 30, card.y + 118, card.width - 60, 26),
-                ready ? "已确认，等待对手再战。" : match.ReadyPlayers.Count > 0 ? "对手已确认再战。" : "双方确认后开启新一局。", body);
+                readiness, body);
             var confirm = new Rect(card.x + 30, card.y + 156, card.width - 60, 42);
             bool wasEnabled = GUI.enabled;
-            GUI.enabled = wasEnabled && !recovering && !ready && pendingRematch == null && !pendingMarch.HasValue;
+            GUI.enabled = wasEnabled && !recovering && leavingSeat == 0 && !ready && pendingRematch == null && !pendingMarch.HasValue;
             bool confirmed = DrawButton(confirm, ready ? "已确认" : pendingRematch != null ? "正在确认…" : "再战一局");
             GUI.enabled = wasEnabled;
             if (confirmed)

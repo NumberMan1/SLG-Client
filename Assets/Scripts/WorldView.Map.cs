@@ -38,13 +38,17 @@ namespace Slg
             DrawLegend(legendX + 93, legendY, Enemy, "敌方据点");
             DrawLegend(legendX + 186, legendY, Gold, "相邻目标");
             DrawLegend(legendX + 279, legendY, Paper, "交战", battle: true);
-            GUI.Label(new Rect(area.xMax - 146, legendY, 135, 24), "拖动地图 · 滚轮缩放", muted);
+            if (world.YourAlliance != 0) DrawLegend(legendX + 355, legendY, Ally, "盟友据点");
+            if (world.YourAlliance == 0 || area.width >= 600)
+                GUI.Label(new Rect(area.xMax - 146, legendY, 135, 24), "拖动地图 · 滚轮缩放", muted);
         }
 
         private void DrawCampaign(Rect field, double serverNow)
         {
             Vector2 span = mapMax - mapMin + new Vector2(2.1f, 1.55f);
-            float fitRadius = Mathf.Min((field.width - 16) / span.x, (field.height - 16) / span.y);
+            // 窄屏地图为上下新增的主城名称留出空间。
+            float verticalMargin = world.YourAlliance != 0 && field.height < 350 ? 38 : 16;
+            float fitRadius = Mathf.Min((field.width - 16) / span.x, (field.height - verticalMargin) / span.y);
             HandleMapInput(field, fitRadius);
             if (Event.current.type != EventType.Repaint) return;
 
@@ -200,7 +204,7 @@ namespace Slg
             var name = SiteNameBadge(tile, point, size);
             DrawBadge(name, TileName(tile), edge, selected || IsKeySite(tile, battle));
             string detail = hasNotice ? notice.Label : battle ? "交战中" : inbound.GetValueOrDefault(tile.Id) > 1 ? "双方争夺" :
-                tile.Garrison > 0 ? $"{TroopName(tile.GarrisonType)} {tile.Garrison}" : "";
+                tile.Farm ? "农田" : tile.Garrison > 0 ? $"{TroopName(tile.GarrisonType)} {tile.Garrison}" : "";
             if (detail.Length > 0 && (radius >= 38 || selected || battle))
                 DrawBadge(point + new Vector2(0, size + 28), detail, name.width, Muted, false);
         }
