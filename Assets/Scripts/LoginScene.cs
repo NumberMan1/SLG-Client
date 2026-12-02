@@ -36,6 +36,7 @@ namespace Slg
         private WorldView worldView;
         private int loginPreviewLayers;
         private const int BattleReportLimit = 8;
+        private const string TrainingRoom = "training";
         private readonly List<WorldBattleReport> battleReports = new(BattleReportLimit);
         private int battleReportIndex;
         private (MarchOrder Order, string Instance)? pendingMarch;
@@ -457,6 +458,7 @@ namespace Slg
                     WorldResult.Ok when entered => "已进入房间",
                     WorldResult.Ok => order == null ? "已连接" : order.RetreatBattleId != 0 ? "部队已撤出战斗" :
                         order.ReinforceBattleId != 0 ? "已派出援军" : "已派出行军",
+                    WorldResult.Full when room == TrainingRoom => "训练名额已满，正在等待…",
                     WorldResult.Full => "世界已满，正在等待名额…",
                     WorldResult.InvalidTarget => "请选择领地旁的中立或敌方地块。",
                     WorldResult.AlreadyMarching => "请等待当前行军结束。",
@@ -468,7 +470,7 @@ namespace Slg
                     WorldResult.MatchFinished when world == null => "房间正在结算，等待下一局…",
                     WorldResult.MatchFinished => "本局已结束。",
                     WorldResult.InsufficientGrain => "粮草不足，请等待领地产出。",
-                    WorldResult.BarracksFull => "预备兵力无法再容纳这批新兵。",
+                    WorldResult.BarracksFull => "预备兵力已满。",
                     _ => "行军指令被拒绝。"
                 };
             }
@@ -566,7 +568,8 @@ namespace Slg
         {
             Fill(new Rect(0, 0, width, height), Background);
             float left = (width - 760) / 2;
-            float y = (height - 604) / 2;
+            float statusY = Mathf.Max(505, 101 + rooms.Count * 79);
+            float y = (height - statusY - 99) / 2;
             GUI.Label(new Rect(left, y, 570, 50), "边境房间", worldTitle);
             GUI.Label(new Rect(left, y + 52, 560, 27), $"账号 {connection.Session.Account}", label);
             if (DrawButton(new Rect(left + 626, y + 12, 134, 38), "断开连接")) { Disconnect(); return; }
@@ -575,26 +578,33 @@ namespace Slg
                 var entry = rooms[index];
                 float top = y + 93 + index * 79;
                 bool team = entry.Capacity > 2;
+                bool training = entry.Id == TrainingRoom;
                 Fill(new Rect(left, top, 760, 69), new Color32(25, 33, 31, 255));
                 string title = RoomName(entry.Id);
                 GUI.Label(new Rect(left + 16, top + 8, 380, 24), title, label);
-                GUI.Label(new Rect(left + 16, top + 34, 380, 26), team ? "2 对 2 · 土地经营与盟友增援" : "1 对 1 · 白石渡争夺", message);
+                GUI.Label(new Rect(left + 16, top + 34, 380, 26), training ? "占地、征兵与白石渡攻防" :
+                    team ? "2 对 2 · 土地经营与盟友增援" : "1 对 1 · 白石渡争夺", message);
                 if (entry.Unavailable)
                 {
-                    GUI.Label(new Rect(left + 602, top + 22, 142, 35), "房间暂不可用", label);
+                    GUI.Label(new Rect(left + 602, top + 22, 142, 35), training ? "训练名额已满" : "房间暂不可用", label);
                 }
                 else if (team)
                 {
                     if (DrawButton(new Rect(left + 442, top + 14, 142, 41), "加入青松盟")) { EnterRoom(entry.Id, 1); return; }
                     if (DrawButton(new Rect(left + 602, top + 14, 142, 41), "加入赤岭盟")) { EnterRoom(entry.Id, 2); return; }
                 }
-                else if (DrawButton(new Rect(left + 602, top + 14, 142, 41), "进入房间")) { EnterRoom(entry.Id, 0); return; }
+                else if (DrawButton(new Rect(left + 602, top + 14, 142, 41), training ? "开始训练" : "进入房间")) { EnterRoom(entry.Id, 0); return; }
             }
             message.normal.textColor = failed ? new Color(1f, 0.61f, 0.52f) : Muted;
-            GUI.Label(new Rect(left, y + 505, 760, 35), status, message);
+            GUI.Label(new Rect(left, y + statusY, 760, 35), status, message);
         }
 
-        private static string RoomName(string id) => id == "frontier" ? "边境对决" : $"联盟房 {id.Substring(id.LastIndexOf('-') + 1)}";
+        private static string RoomName(string id) => id switch
+        {
+            TrainingRoom => "单人训练",
+            "frontier" => "边境对决",
+            _ => $"联盟房 {id.Substring(id.LastIndexOf('-') + 1)}"
+        };
 
         private void DrawLogin(float width, float height)
         {
@@ -668,14 +678,16 @@ namespace Slg
         {
             Fill(new Rect(0, 0, width, height), new Color32(13, 18, 18, 255));
             var match = world.Match;
+            bool training = world.Room == TrainingRoom;
+            bool inLesson = training && match?.Winner == 0;
             float sessionHeight = compact ? 105 : 74;
-            float headerHeight = sessionHeight + (match == null ? 0 : 52);
+            float headerHeight = sessionHeight + (match == null ? 0 : 52) + (inLesson ? 31 : 0);
             Fill(new Rect(0, 0, width, headerHeight), new Color32(25, 33, 31, 255));
             Fill(new Rect(0, 0, width, 3), Gold);
             Fill(new Rect(0, headerHeight - 1, width, 1), new Color32(58, 68, 61, 255));
             GUI.Label(new Rect(20, 15, 88, 50), "边境", worldTitle);
             string affiliation = world.YourAlliance == 0 ? "" : $" · {WorldView.AllianceName(world.YourAlliance)} · {RoomName(world.Room)}";
-            GUI.Label(new Rect(112, 17, 254, 22), $"玩家 {world.YourPlayer}{affiliation}", eyebrow);
+            GUI.Label(new Rect(112, 17, 254, 22), training ? "单人训练" : $"玩家 {world.YourPlayer}{affiliation}", eyebrow);
             var reservesArea = compact ? new Rect(20, 59, width - 40, 24) : new Rect(112, 39, 270, 24);
             GUI.Label(reservesArea, economy == null ?
                 $"预备兵力 {world.AvailableTroops} · 补兵上限 {world.TroopCapacity}" :
@@ -709,6 +721,18 @@ namespace Slg
             if (match != null)
             {
                 DrawMatchObjective(new Rect(20, sessionHeight, width - 40, 48), match, now);
+                if (inLesson)
+                {
+                    string instruction = world.TrainingStep switch
+                    {
+                        TrainingStep.Expand => "1/3 占地 · 从西境城派兵占领营地 9，打通前路。",
+                        TrainingStep.Recruit => "2/3 征兵 · 选中西境城，用粮草补充预备兵力。",
+                        TrainingStep.Secure when !worldView.HasTerritoryAtOrNextTo(match.ObjectiveTileId) =>
+                            "3/3 守住白石渡 · 先占白石渡旁的一块地，打通进军路线。",
+                        _ => "3/3 守住白石渡 · 抢占中央据点，坚守到倒计时结束。"
+                    };
+                    GUI.Label(new Rect(20, sessionHeight + 48, width - 40, 29), instruction, label);
+                }
                 if (match.Winner != 0)
                 {
                     DrawMatchResult(bounds, match);
@@ -747,7 +771,8 @@ namespace Slg
                 contested = true;
                 break;
             }
-            string detail = match.Winner != 0 ? "本局已结算" : !match.BothPlayersPresent ? "等待对手加入" : contested ? "交战中 · 计时中断" :
+            string detail = match.Winner != 0 ? "本局已结算" : world.TrainingStep is TrainingStep.Expand or TrainingStep.Recruit ? "完成训练准备后开始争夺" :
+                !match.BothPlayersPresent ? "等待对手加入" : contested ? "交战中 · 计时中断" :
                 match.Holder == 0 ? "待占领" : remaining == 0 ? "等待结算" :
                 $"{(worldView.IsFriendly(match.Holder) ? "我方" : "敌方")}还需坚守 {Math.Ceiling(remaining)} 秒";
             GUI.Label(new Rect(area.x + 230, area.y + 6, area.width - 230, 27), detail, label);
@@ -769,7 +794,8 @@ namespace Slg
             GUI.Label(new Rect(card.x + 30, card.y + 83, card.width - 60, 27),
                 $"{(won ? "我方" : "敌方")}守住白石渡，赢得第 {match.Number} 局。", label);
             bool ready = match.ReadyPlayers.Contains(world.YourPlayer);
-            string readiness = world.YourAlliance != 0 ?
+            bool training = world.Room == TrainingRoom;
+            string readiness = training ? "可再练一局，或返回大厅。" : world.YourAlliance != 0 ?
                 $"已确认 {match.ReadyPlayers.Count}/{world.Players.Count}，全员确认后开始。" :
                 !match.BothPlayersPresent ? "对手已离场，确认后开启新一局。" :
                 ready ? "已确认，等待对手再战。" : match.ReadyPlayers.Count > 0 ? "对手已确认再战。" : "双方确认后开启新一局。";
@@ -778,7 +804,7 @@ namespace Slg
             var confirm = new Rect(card.x + 30, card.y + 156, card.width - 60, 42);
             bool wasEnabled = GUI.enabled;
             GUI.enabled = wasEnabled && !recovering && leavingSeat == 0 && !ready && pendingRematch == null && !pendingMarch.HasValue;
-            bool confirmed = DrawButton(confirm, ready ? "已确认" : pendingRematch != null ? "正在确认…" : "再战一局");
+            bool confirmed = DrawButton(confirm, ready ? "已确认" : pendingRematch != null ? "正在确认…" : training ? "再练一局" : "再战一局");
             GUI.enabled = wasEnabled;
             if (confirmed)
             {

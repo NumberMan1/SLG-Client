@@ -289,13 +289,16 @@ namespace Slg
                 string details = recruit ? "征兵补充预备兵力 · 主城每秒产 2 粮草" :
                     target.Farm ? "已建农田 · 每秒产 3 粮草" : "普通领地每秒产 1 粮草，修建后每秒产 3 粮草。";
                 GUI.Label(new Rect(x, y + 276, width, 46), details, note);
-                bool space = world.AvailableTroops + economy.RecruitTroops <= world.TroopCapacity;
+                uint recruitCount = world.AvailableTroops < world.TroopCapacity
+                    ? Math.Min(economy.RecruitTroops, world.TroopCapacity - world.AvailableTroops) : 0;
                 bool underThreat = inbound.ContainsKey(target.Id);
-                if ((!target.Farm || recruit) && DrawButton(new Rect(x, y + 323, width, 38),
-                    recruit ? $"征兵 {economy.RecruitTroops} · {cost} 粮草" : $"修建农田 · {cost} 粮草", true,
-                    !submitting && economy.Grain >= cost && (recruit ? space : !underThreat)))
+                bool needsLand = recruit && world.TrainingStep == TrainingStep.Expand;
+                string buttonText = recruit ? (recruitCount == 0 ? "征兵" : $"征兵 {recruitCount} · {cost} 粮草") :
+                    $"修建农田 · {cost} 粮草";
+                if ((!target.Farm || recruit) && DrawButton(new Rect(x, y + 323, width, 38), buttonText, true,
+                    !submitting && !needsLand && economy.Grain >= cost && (recruit ? recruitCount > 0 : !underThreat)))
                     return (target.Id, 0, 0, false, TroopType.Unspecified, recruit ? EconomyAction.Recruit : EconomyAction.BuildFarm);
-                string blocked = recruit && !space ? "预备兵力已接近上限。" : underThreat && !recruit ? "有部队前往，暂不能建设。" :
+                string blocked = needsLand ? "占领一块中立地后可征兵。" : recruit && recruitCount == 0 ? "预备兵力已满。" : underThreat && !recruit ? "有部队前往，暂不能建设。" :
                     !target.Farm && economy.Grain < cost ? "粮草不足，领地会持续产出。" : "";
                 GUI.Label(new Rect(x, y + 365, width, 38), blocked, note);
                 return null;
@@ -378,7 +381,8 @@ namespace Slg
             }
             if (!sources.ContainsKey(target.Id)) return battle != null ? "需要己方或盟友的相邻领地。" : "请选择与己方领地相邻的地块。";
             if (ownMarches.Count > 0) return "请等待当前行军结束。";
-            if (marchTroops > world.AvailableTroops) return world.YourAlliance == 0 ? "预备兵力不足，请等待补充。" : "预备兵力不足，请在主城征兵。";
+            if (marchTroops > world.AvailableTroops) return world.YourAlliance != 0 || world.TrainingStep != TrainingStep.Unspecified ?
+                "预备兵力不足，请在主城征兵。" : "预备兵力不足，请等待补充。";
             return "";
         }
 
@@ -628,6 +632,19 @@ namespace Slg
 
         internal bool IsFriendly(uint player) => player == world.YourPlayer ||
             (player != 0 && world.YourAlliance != 0 && alliances.GetValueOrDefault(player) == world.YourAlliance);
+
+        internal bool HasTerritoryAtOrNextTo(uint tileId)
+        {
+            var tile = tiles[tileId];
+            if (tile.Owner == world.YourPlayer) return true;
+            var position = new Vector2Int(tile.Q, tile.R);
+            foreach (var neighbor in Neighbors)
+            {
+                if (tilesByPosition.TryGetValue(position + neighbor, out var adjacent) && adjacent.Owner == world.YourPlayer)
+                    return true;
+            }
+            return false;
+        }
 
         internal static string AllianceName(uint side) => side == 1 ? "青松盟" : "赤岭盟";
 

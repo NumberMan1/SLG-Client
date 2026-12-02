@@ -84,7 +84,7 @@ namespace Slg.Protocol {
             "DRIOCgZob2xkZXIYBCABKA0SFwoPaG9sZF9lbmRzX2F0X21zGAUgASgDEg4K",
             "Bndpbm5lchgGIAEoDRIVCg1yZWFkeV9wbGF5ZXJzGAcgAygNEhwKFGJvdGhf",
             "cGxheWVyc19wcmVzZW50GAggASgIEgoKAmlkGAkgASgJEhgKEHdpbm5pbmdf",
-            "YWxsaWFuY2UYCiABKA0i6gMKDVdvcmxkU25hcHNob3QSEAoIaW5zdGFuY2UY",
+            "YWxsaWFuY2UYCiABKA0inQQKDVdvcmxkU25hcHNob3QSEAoIaW5zdGFuY2UY",
             "ASABKAkSEAoIcmV2aXNpb24YAiABKAQSEwoLeW91cl9wbGF5ZXIYAyABKA0S",
             "JgoFdGlsZXMYBCADKAsyFy5zbGcud29ybGQudjEuV29ybGRUaWxlEikKB21h",
             "cmNoZXMYBSADKAsyGC5zbGcud29ybGQudjEuV29ybGRNYXJjaBIYChBhdmFp",
@@ -94,47 +94,50 @@ namespace Slg.Protocol {
             "YXR0bGUSGgoNdGlsZV9yZXZpc2lvbhgKIAEoBEgAiAEBEicKBW1hdGNoGAsg",
             "ASgLMhguc2xnLndvcmxkLnYxLldvcmxkTWF0Y2gSEQoJeW91cl9zZWF0GAwg",
             "ASgEEgwKBHJvb20YDSABKAkSKgoHcGxheWVycxgOIAMoCzIZLnNsZy53b3Js",
-            "ZC52MS5Xb3JsZFBsYXllchIVCg15b3VyX2FsbGlhbmNlGA8gASgNQhAKDl90",
-            "aWxlX3JldmlzaW9uIugCCgpXb3JsZFJlcGx5EikKBnJlc3VsdBgBIAEoDjIZ",
-            "LnNsZy53b3JsZC52MS5Xb3JsZFJlc3VsdBIWCg5zZXJ2ZXJfdGltZV9tcxgC",
-            "IAEoAxItCghzbmFwc2hvdBgDIAEoCzIbLnNsZy53b3JsZC52MS5Xb3JsZFNu",
-            "YXBzaG90Eh0KEGF2YWlsYWJsZV90cm9vcHMYBCABKA1IAIgBARI3Cg5iYXR0",
-            "bGVfcmVwb3J0cxgFIAMoCzIfLnNsZy53b3JsZC52MS5Xb3JsZEJhdHRsZVJl",
-            "cG9ydBIrCgdlY29ub215GAYgASgLMhouc2xnLndvcmxkLnYxLldvcmxkRWNv",
-            "bm9teRImCgVyb29tcxgHIAMoCzIXLnNsZy53b3JsZC52MS5Xb3JsZFJvb20S",
-            "EwoLYWN0aXZlX3Jvb20YCCABKAkSEQoJbGVmdF9yb29tGAkgASgIQhMKEV9h",
-            "dmFpbGFibGVfdHJvb3BzKmwKDldvcmxkTWVzc2FnZUlkEiAKHFdPUkxEX01F",
-            "U1NBR0VfSURfVU5TUEVDSUZJRUQQABIcChhXT1JMRF9NRVNTQUdFX0lEX1JF",
-            "UVVFU1QQAxIaChZXT1JMRF9NRVNTQUdFX0lEX1JFUExZEAQqtQUKC1dvcmxk",
-            "UmVzdWx0EhMKD1dPUkxEX1JFU1VMVF9PSxAAEhUKEVdPUkxEX1JFU1VMVF9G",
-            "VUxMEAESHwobV09STERfUkVTVUxUX0lOVkFMSURfVEFSR0VUEAISIQodV09S",
-            "TERfUkVTVUxUX0FMUkVBRFlfTUFSQ0hJTkcQAxIZChVXT1JMRF9SRVNVTFRf",
-            "UkVTRVJWRUQQBBIeChpXT1JMRF9SRVNVTFRfSU5WQUxJRF9PUkRFUhAFEh4K",
-            "GldPUkxEX1JFU1VMVF9XT1JMRF9DSEFOR0VEEAYSHAoYV09STERfUkVTVUxU",
-            "X1VOQVZBSUxBQkxFEAcSJAogV09STERfUkVTVUxUX0lOU1VGRklDSUVOVF9U",
-            "Uk9PUFMQCBIlCiFXT1JMRF9SRVNVTFRfUkVJTkZPUkNFTUVOVF9DTE9TRUQQ",
-            "CRIgChxXT1JMRF9SRVNVTFRfQkFUVExFX0NBUEFDSVRZEAoSHgoaV09STERf",
-            "UkVTVUxUX0JBVFRMRV9DTE9TRUQQCxIfChtXT1JMRF9SRVNVTFRfTUFUQ0hf",
-            "RklOSVNIRUQQDBIfChtXT1JMRF9SRVNVTFRfUk9PTV9OT1RfRk9VTkQQDRIe",
-            "ChpXT1JMRF9SRVNVTFRfQUxMSUFOQ0VfRlVMTBAOEiMKH1dPUkxEX1JFU1VM",
-            "VF9JTlNVRkZJQ0lFTlRfR1JBSU4QDxIeChpXT1JMRF9SRVNVTFRfQkFSUkFD",
-            "S1NfRlVMTBAQEh4KGldPUkxEX1JFU1VMVF9MRUFWRV9CTE9DS0VEEBESKAok",
-            "V09STERfUkVTVUxUX1JPT01fT0NDVVBJRURfRUxTRVdIRVJFEBISIQodV09S",
-            "TERfUkVTVUxUX1JPT01fVU5BVkFJTEFCTEUQExIaChZXT1JMRF9SRVNVTFRf",
-            "U0VBVF9MT1NUEBQqagoNRWNvbm9teUFjdGlvbhIeChpFQ09OT01ZX0FDVElP",
-            "Tl9VTlNQRUNJRklFRBAAEhoKFkVDT05PTVlfQUNUSU9OX1JFQ1JVSVQQARId",
-            "ChlFQ09OT01ZX0FDVElPTl9CVUlMRF9GQVJNEAIqaQoJVHJvb3BUeXBlEhoK",
-            "FlRST09QX1RZUEVfVU5TUEVDSUZJRUQQABIUChBUUk9PUF9UWVBFX1NQRUFS",
-            "EAESEgoOVFJPT1BfVFlQRV9CT1cQAhIWChJUUk9PUF9UWVBFX0NBVkFMUlkQ",
-            "AyqTAQoSQmF0dGxlZmllbGRUZXJyYWluEh4KGkJBVFRMRUZJRUxEX1RFUlJB",
-            "SU5fUExBSU5TEAASIAocQkFUVExFRklFTERfVEVSUkFJTl9ISUdITEFORBAB",
-            "Eh0KGUJBVFRMRUZJRUxEX1RFUlJBSU5fV09PRFMQAhIcChhCQVRUTEVGSUVM",
-            "RF9URVJSQUlOX0ZPUkQQA0JBWjBnaXRodWIuY29tL051bWJlck1hbjEvc2xn",
-            "LXNlcnZlci9wcm90bztzZXNzaW9ucGKqAgxTbGcuUHJvdG9jb2xiBnByb3Rv",
-            "Mw=="));
+            "ZC52MS5Xb3JsZFBsYXllchIVCg15b3VyX2FsbGlhbmNlGA8gASgNEjEKDXRy",
+            "YWluaW5nX3N0ZXAYECABKA4yGi5zbGcud29ybGQudjEuVHJhaW5pbmdTdGVw",
+            "QhAKDl90aWxlX3JldmlzaW9uIugCCgpXb3JsZFJlcGx5EikKBnJlc3VsdBgB",
+            "IAEoDjIZLnNsZy53b3JsZC52MS5Xb3JsZFJlc3VsdBIWCg5zZXJ2ZXJfdGlt",
+            "ZV9tcxgCIAEoAxItCghzbmFwc2hvdBgDIAEoCzIbLnNsZy53b3JsZC52MS5X",
+            "b3JsZFNuYXBzaG90Eh0KEGF2YWlsYWJsZV90cm9vcHMYBCABKA1IAIgBARI3",
+            "Cg5iYXR0bGVfcmVwb3J0cxgFIAMoCzIfLnNsZy53b3JsZC52MS5Xb3JsZEJh",
+            "dHRsZVJlcG9ydBIrCgdlY29ub215GAYgASgLMhouc2xnLndvcmxkLnYxLldv",
+            "cmxkRWNvbm9teRImCgVyb29tcxgHIAMoCzIXLnNsZy53b3JsZC52MS5Xb3Js",
+            "ZFJvb20SEwoLYWN0aXZlX3Jvb20YCCABKAkSEQoJbGVmdF9yb29tGAkgASgI",
+            "QhMKEV9hdmFpbGFibGVfdHJvb3BzKmwKDldvcmxkTWVzc2FnZUlkEiAKHFdP",
+            "UkxEX01FU1NBR0VfSURfVU5TUEVDSUZJRUQQABIcChhXT1JMRF9NRVNTQUdF",
+            "X0lEX1JFUVVFU1QQAxIaChZXT1JMRF9NRVNTQUdFX0lEX1JFUExZEAQqtQUK",
+            "C1dvcmxkUmVzdWx0EhMKD1dPUkxEX1JFU1VMVF9PSxAAEhUKEVdPUkxEX1JF",
+            "U1VMVF9GVUxMEAESHwobV09STERfUkVTVUxUX0lOVkFMSURfVEFSR0VUEAIS",
+            "IQodV09STERfUkVTVUxUX0FMUkVBRFlfTUFSQ0hJTkcQAxIZChVXT1JMRF9S",
+            "RVNVTFRfUkVTRVJWRUQQBBIeChpXT1JMRF9SRVNVTFRfSU5WQUxJRF9PUkRF",
+            "UhAFEh4KGldPUkxEX1JFU1VMVF9XT1JMRF9DSEFOR0VEEAYSHAoYV09STERf",
+            "UkVTVUxUX1VOQVZBSUxBQkxFEAcSJAogV09STERfUkVTVUxUX0lOU1VGRklD",
+            "SUVOVF9UUk9PUFMQCBIlCiFXT1JMRF9SRVNVTFRfUkVJTkZPUkNFTUVOVF9D",
+            "TE9TRUQQCRIgChxXT1JMRF9SRVNVTFRfQkFUVExFX0NBUEFDSVRZEAoSHgoa",
+            "V09STERfUkVTVUxUX0JBVFRMRV9DTE9TRUQQCxIfChtXT1JMRF9SRVNVTFRf",
+            "TUFUQ0hfRklOSVNIRUQQDBIfChtXT1JMRF9SRVNVTFRfUk9PTV9OT1RfRk9V",
+            "TkQQDRIeChpXT1JMRF9SRVNVTFRfQUxMSUFOQ0VfRlVMTBAOEiMKH1dPUkxE",
+            "X1JFU1VMVF9JTlNVRkZJQ0lFTlRfR1JBSU4QDxIeChpXT1JMRF9SRVNVTFRf",
+            "QkFSUkFDS1NfRlVMTBAQEh4KGldPUkxEX1JFU1VMVF9MRUFWRV9CTE9DS0VE",
+            "EBESKAokV09STERfUkVTVUxUX1JPT01fT0NDVVBJRURfRUxTRVdIRVJFEBIS",
+            "IQodV09STERfUkVTVUxUX1JPT01fVU5BVkFJTEFCTEUQExIaChZXT1JMRF9S",
+            "RVNVTFRfU0VBVF9MT1NUEBQqagoNRWNvbm9teUFjdGlvbhIeChpFQ09OT01Z",
+            "X0FDVElPTl9VTlNQRUNJRklFRBAAEhoKFkVDT05PTVlfQUNUSU9OX1JFQ1JV",
+            "SVQQARIdChlFQ09OT01ZX0FDVElPTl9CVUlMRF9GQVJNEAIqfAoMVHJhaW5p",
+            "bmdTdGVwEh0KGVRSQUlOSU5HX1NURVBfVU5TUEVDSUZJRUQQABIYChRUUkFJ",
+            "TklOR19TVEVQX0VYUEFORBABEhkKFVRSQUlOSU5HX1NURVBfUkVDUlVJVBAC",
+            "EhgKFFRSQUlOSU5HX1NURVBfU0VDVVJFEAMqaQoJVHJvb3BUeXBlEhoKFlRS",
+            "T09QX1RZUEVfVU5TUEVDSUZJRUQQABIUChBUUk9PUF9UWVBFX1NQRUFSEAES",
+            "EgoOVFJPT1BfVFlQRV9CT1cQAhIWChJUUk9PUF9UWVBFX0NBVkFMUlkQAyqT",
+            "AQoSQmF0dGxlZmllbGRUZXJyYWluEh4KGkJBVFRMRUZJRUxEX1RFUlJBSU5f",
+            "UExBSU5TEAASIAocQkFUVExFRklFTERfVEVSUkFJTl9ISUdITEFORBABEh0K",
+            "GUJBVFRMRUZJRUxEX1RFUlJBSU5fV09PRFMQAhIcChhCQVRUTEVGSUVMRF9U",
+            "RVJSQUlOX0ZPUkQQA0JBWjBnaXRodWIuY29tL051bWJlck1hbjEvc2xnLXNl",
+            "cnZlci9wcm90bztzZXNzaW9ucGKqAgxTbGcuUHJvdG9jb2xiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Slg.Protocol.WorldMessageId), typeof(global::Slg.Protocol.WorldResult), typeof(global::Slg.Protocol.EconomyAction), typeof(global::Slg.Protocol.TroopType), typeof(global::Slg.Protocol.BattlefieldTerrain), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Slg.Protocol.WorldMessageId), typeof(global::Slg.Protocol.WorldResult), typeof(global::Slg.Protocol.EconomyAction), typeof(global::Slg.Protocol.TrainingStep), typeof(global::Slg.Protocol.TroopType), typeof(global::Slg.Protocol.BattlefieldTerrain), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.MarchOrder), global::Slg.Protocol.MarchOrder.Parser, new[]{ "CommandId", "TargetTileId", "Troops", "RoundBattle", "ReinforceBattleId", "ContinuousBattle", "RetreatBattleId", "TroopType", "EconomyAction" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldRequest), global::Slg.Protocol.WorldRequest.Parser, new[]{ "KnownInstance", "KnownRevision", "Order", "KnownBattleId", "KnownReportId", "KnownTileRevision", "Rematch", "Room", "Alliance", "ListRooms", "LeaveSeat" }, new[]{ "KnownBattleId", "KnownReportId", "KnownTileRevision" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldRoom), global::Slg.Protocol.WorldRoom.Parser, new[]{ "Id", "Capacity", "Unavailable" }, null, null, null, null),
@@ -146,7 +149,7 @@ namespace Slg.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldBattle), global::Slg.Protocol.WorldBattle.Parser, new[]{ "BattleId", "TargetTileId", "Attacker", "Defender", "Round", "Rounds", "RoundEndsAtMs", "AttackerTroops", "DefenderTroops", "AttackerWaiting", "DefenderWaiting", "Continuous", "AttackerType", "DefenderType", "Terrain", "LastAttackerLosses", "LastDefenderLosses", "RuleVersion", "Allies" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldBattleReport), global::Slg.Protocol.WorldBattleReport.Parser, new[]{ "BattleId", "TargetTileId", "Attacker", "Defender", "AttackerTroops", "DefenderTroops", "AttackerSurvivors", "DefenderSurvivors", "Captured", "RuleVersion", "Seed", "Rounds", "AttackerReinforcements", "DefenderReinforcements", "RetreatedPlayer", "ReportId", "AttackerType", "DefenderType", "Terrain", "Exchanges", "Allies" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldMatch), global::Slg.Protocol.WorldMatch.Parser, new[]{ "Number", "ObjectiveTileId", "HoldSeconds", "Holder", "HoldEndsAtMs", "Winner", "ReadyPlayers", "BothPlayersPresent", "Id", "WinningAlliance" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldSnapshot), global::Slg.Protocol.WorldSnapshot.Parser, new[]{ "Instance", "Revision", "YourPlayer", "Tiles", "Marches", "AvailableTroops", "TroopCapacity", "LastBattle", "Battles", "TileRevision", "Match", "YourSeat", "Room", "Players", "YourAlliance" }, new[]{ "TileRevision" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldSnapshot), global::Slg.Protocol.WorldSnapshot.Parser, new[]{ "Instance", "Revision", "YourPlayer", "Tiles", "Marches", "AvailableTroops", "TroopCapacity", "LastBattle", "Battles", "TileRevision", "Match", "YourSeat", "Room", "Players", "YourAlliance", "TrainingStep" }, new[]{ "TileRevision" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Slg.Protocol.WorldReply), global::Slg.Protocol.WorldReply.Parser, new[]{ "Result", "ServerTimeMs", "Snapshot", "AvailableTroops", "BattleReports", "Economy", "Rooms", "ActiveRoom", "LeftRoom" }, new[]{ "AvailableTroops" }, null, null, null)
           }));
     }
@@ -188,6 +191,13 @@ namespace Slg.Protocol {
     [pbr::OriginalName("ECONOMY_ACTION_UNSPECIFIED")] Unspecified = 0,
     [pbr::OriginalName("ECONOMY_ACTION_RECRUIT")] Recruit = 1,
     [pbr::OriginalName("ECONOMY_ACTION_BUILD_FARM")] BuildFarm = 2,
+  }
+
+  public enum TrainingStep {
+    [pbr::OriginalName("TRAINING_STEP_UNSPECIFIED")] Unspecified = 0,
+    [pbr::OriginalName("TRAINING_STEP_EXPAND")] Expand = 1,
+    [pbr::OriginalName("TRAINING_STEP_RECRUIT")] Recruit = 2,
+    [pbr::OriginalName("TRAINING_STEP_SECURE")] Secure = 3,
   }
 
   public enum TroopType {
@@ -5813,6 +5823,7 @@ namespace Slg.Protocol {
       room_ = other.room_;
       players_ = other.players_.Clone();
       yourAlliance_ = other.yourAlliance_;
+      trainingStep_ = other.trainingStep_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -6019,6 +6030,18 @@ namespace Slg.Protocol {
       }
     }
 
+    /// <summary>Field number for the "training_step" field.</summary>
+    public const int TrainingStepFieldNumber = 16;
+    private global::Slg.Protocol.TrainingStep trainingStep_ = global::Slg.Protocol.TrainingStep.Unspecified;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Slg.Protocol.TrainingStep TrainingStep {
+      get { return trainingStep_; }
+      set {
+        trainingStep_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -6049,6 +6072,7 @@ namespace Slg.Protocol {
       if (Room != other.Room) return false;
       if(!players_.Equals(other.players_)) return false;
       if (YourAlliance != other.YourAlliance) return false;
+      if (TrainingStep != other.TrainingStep) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -6071,6 +6095,7 @@ namespace Slg.Protocol {
       if (Room.Length != 0) hash ^= Room.GetHashCode();
       hash ^= players_.GetHashCode();
       if (YourAlliance != 0) hash ^= YourAlliance.GetHashCode();
+      if (TrainingStep != global::Slg.Protocol.TrainingStep.Unspecified) hash ^= TrainingStep.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -6137,6 +6162,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(120);
         output.WriteUInt32(YourAlliance);
       }
+      if (TrainingStep != global::Slg.Protocol.TrainingStep.Unspecified) {
+        output.WriteRawTag(128, 1);
+        output.WriteEnum((int) TrainingStep);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -6195,6 +6224,10 @@ namespace Slg.Protocol {
         output.WriteRawTag(120);
         output.WriteUInt32(YourAlliance);
       }
+      if (TrainingStep != global::Slg.Protocol.TrainingStep.Unspecified) {
+        output.WriteRawTag(128, 1);
+        output.WriteEnum((int) TrainingStep);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -6241,6 +6274,9 @@ namespace Slg.Protocol {
       size += players_.CalculateSize(_repeated_players_codec);
       if (YourAlliance != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(YourAlliance);
+      }
+      if (TrainingStep != global::Slg.Protocol.TrainingStep.Unspecified) {
+        size += 2 + pb::CodedOutputStream.ComputeEnumSize((int) TrainingStep);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -6296,6 +6332,9 @@ namespace Slg.Protocol {
       players_.Add(other.players_);
       if (other.YourAlliance != 0) {
         YourAlliance = other.YourAlliance;
+      }
+      if (other.TrainingStep != global::Slg.Protocol.TrainingStep.Unspecified) {
+        TrainingStep = other.TrainingStep;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -6382,6 +6421,10 @@ namespace Slg.Protocol {
             YourAlliance = input.ReadUInt32();
             break;
           }
+          case 128: {
+            TrainingStep = (global::Slg.Protocol.TrainingStep) input.ReadEnum();
+            break;
+          }
         }
       }
     #endif
@@ -6465,6 +6508,10 @@ namespace Slg.Protocol {
           }
           case 120: {
             YourAlliance = input.ReadUInt32();
+            break;
+          }
+          case 128: {
+            TrainingStep = (global::Slg.Protocol.TrainingStep) input.ReadEnum();
             break;
           }
         }
